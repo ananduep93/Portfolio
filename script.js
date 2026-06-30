@@ -145,7 +145,7 @@ function initParticles() {
     draw() {
       ctx.beginPath();
       ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(0, 240, 255, ${this.opacity})`;
+      ctx.fillStyle = `rgba(14, 165, 233, ${this.opacity * 0.8})`; // Sky Blue particles
       ctx.fill();
     }
   }
@@ -184,7 +184,7 @@ function initParticles() {
         if (distance < connectionDistance) {
           // Fade connection line opacity based on distance
           let opacity = (1 - (distance / connectionDistance)) * 0.15;
-          ctx.strokeStyle = `rgba(0, 240, 255, ${opacity})`;
+          ctx.strokeStyle = `rgba(37, 99, 235, ${opacity * 0.8})`; // Blue connection line
           ctx.lineWidth = 1;
           ctx.beginPath();
           ctx.moveTo(particlesArray[a].x, particlesArray[a].y);
@@ -200,7 +200,7 @@ function initParticles() {
         let distance = Math.sqrt(dx * dx + dy * dy);
         if (distance < mouse.radius) {
           let opacity = (1 - (distance / mouse.radius)) * 0.25;
-          ctx.strokeStyle = `rgba(139, 92, 246, ${opacity})`; // Violet connection to cursor
+          ctx.strokeStyle = `rgba(99, 102, 241, ${opacity * 0.8})`; // Indigo connection to cursor
           ctx.lineWidth = 1;
           ctx.beginPath();
           ctx.moveTo(particlesArray[a].x, particlesArray[a].y);
