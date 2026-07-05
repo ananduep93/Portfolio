@@ -10,6 +10,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initScrollReveal();
   initNavigation();
   initContactForm();
+  initCertModals();
 });
 
 // ==========================================
@@ -438,4 +439,40 @@ function initContactForm() {
 
   if (modalClose) modalClose.addEventListener('click', closeModal);
   if (modalOverlay) modalOverlay.addEventListener('click', closeModal);
+}
+
+// ==========================================
+// 7. Interactive Certificate Image Modals
+// ==========================================
+function initCertModals() {
+  const modal = document.createElement('div');
+  modal.id = 'cert-image-modal';
+  modal.className = 'modal';
+  modal.setAttribute('role', 'dialog');
+  modal.setAttribute('aria-modal', 'true');
+  modal.innerHTML = `
+    <div class="modal-overlay" tabindex="-1"></div>
+    <div class="glass-card modal-content" style="max-width: 820px; width: 95%; padding: 24px; position: relative;">
+      <button id="cert-modal-close" style="position: absolute; top: 12px; right: 16px; background: none; border: none; font-size: 1.8rem; cursor: pointer; color: var(--text-primary); z-index: 100; font-weight: bold; line-height: 1;" aria-label="Close Certificate">&times;</button>
+      <img id="cert-modal-img" src="" alt="Certificate View" style="width: 100%; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.12); display: block; margin-top: 10px;">
+    </div>
+  `;
+  document.body.appendChild(modal);
+
+  const certImg = modal.querySelector('#cert-modal-img');
+  const closeBtn = modal.querySelector('#cert-modal-close');
+  const overlay = modal.querySelector('.modal-overlay');
+
+  window.openCertModal = function(imagePath) {
+    certImg.src = imagePath;
+    modal.classList.add('active');
+  };
+
+  function closeCertModal() {
+    modal.classList.remove('active');
+    setTimeout(() => { certImg.src = ''; }, 300);
+  }
+
+  closeBtn.addEventListener('click', closeCertModal);
+  overlay.addEventListener('click', closeCertModal);
 }
