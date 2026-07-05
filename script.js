@@ -82,8 +82,9 @@ function initParticles() {
   const ctx = canvas.getContext('2d');
 
   let particlesArray = [];
-  const particleCount = 80;
-  const connectionDistance = 120;
+  const isTouchDevice = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0) || (navigator.msMaxTouchPoints > 0);
+  const particleCount = isTouchDevice ? 30 : 85; // Less particles on mobile for speed
+  const connectionDistance = isTouchDevice ? 100 : 120; // Shorter connection lines on mobile
   const mouse = {
     x: null,
     y: null,
@@ -91,23 +92,41 @@ function initParticles() {
   };
 
   // Resize canvas
+  let lastWidth = window.innerWidth;
+  let lastHeight = window.innerHeight;
+
   function resizeCanvas() {
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
+    const currentWidth = window.innerWidth;
+    const currentHeight = window.innerHeight;
+    
+    // Only resize if the width has changed, or if there is a major height change (greater than 120px)
+    // This prevents layout thrashing and shaking on mobile when the browser address bar collapses/expands.
+    if (currentWidth !== lastWidth || Math.abs(currentHeight - lastHeight) > 120) {
+      canvas.width = currentWidth;
+      canvas.height = currentHeight;
+      lastWidth = currentWidth;
+      lastHeight = currentHeight;
+      init();
+    }
   }
-  resizeCanvas();
+  
+  // Set initial dimensions
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
   window.addEventListener('resize', resizeCanvas);
 
-  // Mouse move listener
-  window.addEventListener('mousemove', (e) => {
-    mouse.x = e.x;
-    mouse.y = e.y;
-  });
+  // Mouse move listener (only active on non-touch devices to save performance)
+  if (!isTouchDevice) {
+    window.addEventListener('mousemove', (e) => {
+      mouse.x = e.x;
+      mouse.y = e.y;
+    });
 
-  window.addEventListener('mouseleave', () => {
-    mouse.x = null;
-    mouse.y = null;
-  });
+    window.addEventListener('mouseleave', () => {
+      mouse.x = null;
+      mouse.y = null;
+    });
+  }
 
   // Particle Class
   class Particle {
@@ -115,8 +134,8 @@ function initParticles() {
       this.x = Math.random() * canvas.width;
       this.y = Math.random() * canvas.height;
       this.size = Math.random() * 2 + 1; // 1 to 3px
-      this.speedX = (Math.random() - 0.5) * 0.6; // speed X
-      this.speedY = (Math.random() - 0.5) * 0.6; // speed Y
+      this.speedX = (Math.random() - 0.5) * 0.45; // slightly slower for premium feel
+      this.speedY = (Math.random() - 0.5) * 0.45;
       this.opacity = Math.random() * 0.5 + 0.3; // 0.3 to 0.8
     }
 
@@ -128,8 +147,8 @@ function initParticles() {
       if (this.x < 0 || this.x > canvas.width) this.speedX = -this.speedX;
       if (this.y < 0 || this.y > canvas.height) this.speedY = -this.speedY;
 
-      // Mouse interactive push/pull
-      if (mouse.x !== null && mouse.y !== null) {
+      // Mouse interactive push/pull (only on desktop/mouse devices)
+      if (!isTouchDevice && mouse.x !== null && mouse.y !== null) {
         let dx = mouse.x - this.x;
         let dy = mouse.y - this.y;
         let distance = Math.sqrt(dx * dx + dy * dy);
@@ -146,7 +165,7 @@ function initParticles() {
     draw() {
       ctx.beginPath();
       ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(14, 165, 233, ${this.opacity * 0.8})`; // Sky Blue particles
+      ctx.fillStyle = `rgba(14, 165, 233, ${this.opacity * 0.75})`; // Sky Blue particles
       ctx.fill();
     }
   }
@@ -184,7 +203,7 @@ function initParticles() {
 
         if (distance < connectionDistance) {
           // Fade connection line opacity based on distance
-          let opacity = (1 - (distance / connectionDistance)) * 0.15;
+          let opacity = (1 - (distance / connectionDistance)) * 0.12;
           ctx.strokeStyle = `rgba(37, 99, 235, ${opacity * 0.8})`; // Blue connection line
           ctx.lineWidth = 1;
           ctx.beginPath();
@@ -194,13 +213,13 @@ function initParticles() {
         }
       }
 
-      // Draw connection to mouse cursor
-      if (mouse.x !== null && mouse.y !== null) {
+      // Draw connection to mouse cursor (only on desktop/mouse devices)
+      if (!isTouchDevice && mouse.x !== null && mouse.y !== null) {
         let dx = particlesArray[a].x - mouse.x;
         let dy = particlesArray[a].y - mouse.y;
         let distance = Math.sqrt(dx * dx + dy * dy);
         if (distance < mouse.radius) {
-          let opacity = (1 - (distance / mouse.radius)) * 0.25;
+          let opacity = (1 - (distance / mouse.radius)) * 0.22;
           ctx.strokeStyle = `rgba(99, 102, 241, ${opacity * 0.8})`; // Indigo connection to cursor
           ctx.lineWidth = 1;
           ctx.beginPath();
