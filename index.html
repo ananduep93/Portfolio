@@ -78,24 +78,26 @@
   <!-- 3. Navigation Header -->
   <header>
     <div class="nav-container">
-      <a href="#hero" class="logo" aria-label="Anandu EP logo">
-        <div class="logo-icon">A</div>
-        <span>Anandu EP</span>
-      </a>
-      
-      <button class="mobile-menu-btn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="nav-links-list">
-        &#x2630;
-      </button>
+      <div class="nav-bar-neo">
+        <a href="#hero" class="logo" aria-label="Anandu EP logo">
+          <div class="logo-icon">A</div>
+          <span>Anandu <span>EP</span></span>
+        </a>
+        
+        <button class="mobile-menu-btn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="nav-links-list">
+          &#x2630;
+        </button>
 
-      <nav class="nav-links" id="nav-links-list">
-        <a href="#hero" class="nav-link active">Home</a>
-        <a href="#about" class="nav-link">About</a>
-        <a href="#skills" class="nav-link">Skills</a>
-        <a href="#projects" class="nav-link">Projects</a>
-        <a href="#education" class="nav-link">Education</a>
-        <a href="#certifications" class="nav-link">Certifications</a>
-        <a href="#contact" class="nav-link">Contact</a>
-      </nav>
+        <nav class="nav-links" id="nav-links-list">
+          <a href="#hero" class="nav-link active">Home</a>
+          <a href="#about" class="nav-link">About</a>
+          <a href="#skills" class="nav-link">Skills</a>
+          <a href="#projects" class="nav-link">Projects</a>
+          <a href="#education" class="nav-link">Education</a>
+          <a href="#certifications" class="nav-link">Certifications</a>
+          <a href="#contact" class="nav-link">Contact</a>
+        </nav>
+      </div>
     </div>
   </header>
 
@@ -103,14 +105,14 @@
   <main>
     
     <!-- ==========================================
-         HERO SECTION
+         HERO SECTION (Rebuilt Neomorphic Layout)
          ========================================== -->
     <section id="hero">
       <div class="container hero-grid">
         <div class="hero-content reveal">
-          <div class="hero-badge">
+          <div class="hero-neo-badge">
             <span class="hero-badge-pulse" aria-hidden="true"></span>
-            <span>Available for Internships & Projects</span>
+            <span>Internship & Project Ready</span>
           </div>
           <h1 class="hero-title">
             Hi, I'm <br>
@@ -119,42 +121,61 @@
           <div class="hero-subtitle">
             I am a <span class="typing-text"></span>
           </div>
-          <p class="hero-desc">
-            A second-year BCA student specializing in AI & Data Science at Don Bosco College Mampetta. I bridge software engineering and intelligence systems to build responsive, utility-focused web applications like InfinityKit.
-          </p>
+          
+          <div class="neo-card hero-desc-card">
+            <p class="hero-desc" style="margin-bottom:0; font-size:1.05rem; line-height:1.7;">
+              A second-year BCA student specializing in AI & Data Science at Don Bosco College Mampetta. I bridge software engineering and intelligence systems to build responsive, utility-focused web applications like InfinityKit.
+            </p>
+          </div>
+          
           <div class="hero-actions">
-            <a href="#projects" class="btn btn-primary">
+            <a href="#projects" class="btn-neo btn-neo-primary">
               <span>View Projects</span>
-              <svg class="btn-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
             </a>
-            <a href="#contact" class="btn btn-secondary">Contact Me</a>
+            <a href="#contact" class="btn-neo btn-neo-secondary">Contact Me</a>
             <div class="hero-socials">
-              <a href="https://github.com/ananduep93" target="_blank" rel="noopener noreferrer" class="hero-social-link" aria-label="Anandu's GitHub Profile">
+              <a href="https://github.com/ananduep93" target="_blank" rel="noopener noreferrer" class="social-btn-neo" aria-label="Anandu's GitHub Profile">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
               </a>
-              <a href="https://www.linkedin.com/in/anandu-ep" target="_blank" rel="noopener noreferrer" class="hero-social-link" aria-label="Anandu's LinkedIn Profile">
+              <a href="https://www.linkedin.com/in/anandu-ep" target="_blank" rel="noopener noreferrer" class="social-btn-neo" aria-label="Anandu's LinkedIn Profile">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
               </a>
             </div>
           </div>
         </div>
 
-        <div class="hero-image-wrapper reveal">
-          <div class="profile-border-glow"></div>
-          <div class="profile-frame">
-            <img src="profile.png" alt="Portrait photo of Anandu EP" class="profile-img" loading="eager">
+        <div class="hero-showcase reveal">
+          <div class="showcase-frame">
+            <div class="showcase-photo-container">
+              <img src="profile.png" alt="Portrait photo of Anandu EP" class="showcase-img" loading="eager">
+            </div>
           </div>
-          <div class="floating-badge fb-1">
-            <span class="fb-icon" aria-hidden="true">🎓</span>
-            <div class="fb-text">BCA Student</div>
-          </div>
-          <div class="floating-badge fb-2">
-            <span class="fb-icon" aria-hidden="true">🧠</span>
-            <div class="fb-text">AI / Data Science</div>
-          </div>
-          <div class="floating-badge fb-3">
-            <span class="fb-icon" aria-hidden="true">⚙️</span>
-            <div class="fb-text">InfinityKit Creator</div>
+          
+          <div class="showcase-status-grid">
+            <div class="status-card-neo">
+              <div class="status-icon-neo" aria-hidden="true">🎓</div>
+              <div class="status-details-neo">
+                <span class="status-label">Education</span>
+                <span class="status-val">BCA @ DBC Mampetta</span>
+              </div>
+            </div>
+            
+            <div class="status-card-neo">
+              <div class="status-icon-neo" aria-hidden="true">🧠</div>
+              <div class="status-details-neo">
+                <span class="status-label">Specialization</span>
+                <span class="status-val">AI & Data Science</span>
+              </div>
+            </div>
+            
+            <div class="status-card-neo">
+              <div class="status-icon-neo" aria-hidden="true">⚙️</div>
+              <div class="status-details-neo">
+                <span class="status-label">Flagship Project</span>
+                <span class="status-val">InfinityKit Creator</span>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -170,7 +191,7 @@
           <h2 class="section-title">My Journey</h2>
         </div>
         
-        <div class="glass-card about-content reveal">
+        <div class="neo-card about-content-neo reveal">
           <div class="about-text">
             <p>
               Hello! I'm <strong>Anandu EP</strong>, a technology enthusiast currently pursuing my <strong>Bachelor of Computer Applications (BCA)</strong>, specializing in <strong>AI & Data Science</strong> at Don Bosco College Mampetta. 
@@ -182,22 +203,22 @@
               My professional focus is to build applications that emphasize user privacy, client-side efficiency, and outstanding visual execution. My career aspiration is to serve as a <strong>Software Developer</strong> or an <strong>AI Assistant Integration Engineer</strong>.
             </p>
           </div>
-          <div class="about-metrics">
-            <div class="glass-card metric-box">
-              <span class="metric-num">2nd</span>
-              <span class="metric-label">Year BCA</span>
+          <div class="about-metrics-grid">
+            <div class="neo-card metric-card-neo">
+              <span class="metric-num-neo">2nd</span>
+              <span class="metric-label-neo">Year BCA</span>
             </div>
-            <div class="glass-card metric-box">
-              <span class="metric-num">100+</span>
-              <span class="metric-label">Tools Built</span>
+            <div class="neo-card metric-card-neo">
+              <span class="metric-num-neo">100+</span>
+              <span class="metric-label-neo">Tools Built</span>
             </div>
-            <div class="glass-card metric-box">
-              <span class="metric-num">5+</span>
-              <span class="metric-label">Tech Stack</span>
+            <div class="neo-card metric-card-neo">
+              <span class="metric-num-neo">5+</span>
+              <span class="metric-label-neo">Tech Stack</span>
             </div>
-            <div class="glass-card metric-box">
-              <span class="metric-num">1</span>
-              <span class="metric-label">Flagship App</span>
+            <div class="neo-card metric-card-neo">
+              <span class="metric-num-neo">1</span>
+              <span class="metric-label-neo">Flagship App</span>
             </div>
           </div>
         </div>
@@ -214,9 +235,9 @@
           <h2 class="section-title">Skill Matrix</h2>
         </div>
 
-        <div class="skills-grid">
+        <div class="skills-grid-neo">
           <!-- Skill: HTML -->
-          <div class="glass-card skill-card reveal">
+          <div class="neo-card skill-card-neo reveal">
             <div class="skill-info">
               <div class="skill-name-group">
                 <span class="skill-icon" aria-hidden="true">🌐</span>
@@ -224,13 +245,13 @@
               </div>
               <span class="skill-percent" aria-label="90 percent proficiency">90%</span>
             </div>
-            <div class="skill-progress-container">
-              <div class="skill-progress-bar" data-percent="90"></div>
+            <div class="skill-progress-container-neo">
+              <div class="skill-progress-bar-neo" data-percent="90"></div>
             </div>
           </div>
 
           <!-- Skill: CSS -->
-          <div class="glass-card skill-card reveal">
+          <div class="neo-card skill-card-neo reveal">
             <div class="skill-info">
               <div class="skill-name-group">
                 <span class="skill-icon" aria-hidden="true">🎨</span>
@@ -238,13 +259,13 @@
               </div>
               <span class="skill-percent" aria-label="90 percent proficiency">90%</span>
             </div>
-            <div class="skill-progress-container">
-              <div class="skill-progress-bar" data-percent="90"></div>
+            <div class="skill-progress-container-neo">
+              <div class="skill-progress-bar-neo" data-percent="90"></div>
             </div>
           </div>
 
           <!-- Skill: JavaScript -->
-          <div class="glass-card skill-card reveal">
+          <div class="neo-card skill-card-neo reveal">
             <div class="skill-info">
               <div class="skill-name-group">
                 <span class="skill-icon" aria-hidden="true">⚡</span>
@@ -252,13 +273,13 @@
               </div>
               <span class="skill-percent" aria-label="75 percent proficiency">75%</span>
             </div>
-            <div class="skill-progress-container">
-              <div class="skill-progress-bar" data-percent="75"></div>
+            <div class="skill-progress-container-neo">
+              <div class="skill-progress-bar-neo" data-percent="75"></div>
             </div>
           </div>
 
           <!-- Skill: Python -->
-          <div class="glass-card skill-card reveal">
+          <div class="neo-card skill-card-neo reveal">
             <div class="skill-info">
               <div class="skill-name-group">
                 <span class="skill-icon" aria-hidden="true">🐍</span>
@@ -266,13 +287,13 @@
               </div>
               <span class="skill-percent" aria-label="80 percent proficiency">80%</span>
             </div>
-            <div class="skill-progress-container">
-              <div class="skill-progress-bar" data-percent="80"></div>
+            <div class="skill-progress-container-neo">
+              <div class="skill-progress-bar-neo" data-percent="80"></div>
             </div>
           </div>
 
           <!-- Skill: SQL -->
-          <div class="glass-card skill-card reveal">
+          <div class="neo-card skill-card-neo reveal">
             <div class="skill-info">
               <div class="skill-name-group">
                 <span class="skill-icon" aria-hidden="true">💾</span>
@@ -280,15 +301,15 @@
               </div>
               <span class="skill-percent" aria-label="70 percent proficiency">70%</span>
             </div>
-            <div class="skill-progress-container">
-              <div class="skill-progress-bar" data-percent="70"></div>
+            <div class="skill-progress-container-neo">
+              <div class="skill-progress-bar-neo" data-percent="70"></div>
             </div>
           </div>
         </div>
 
-        <div class="skills-note reveal">
+        <div class="neo-inset-card skills-note-neo reveal">
           <span class="note-icon" aria-hidden="true">📘</span>
-          <p class="note-text">
+          <p class="note-text" style="margin-left: 15px;">
             <strong>Continuous Learning:</strong> I am actively expanding my core portfolio in AI modeling foundations, statistics, and full-stack paradigms with Next.js and TailwindCSS.
           </p>
         </div>
@@ -305,10 +326,9 @@
           <h2 class="section-title">Flagship Project</h2>
         </div>
 
-        <div class="glass-card project-card reveal">
-          <div class="project-visual">
-            <span class="project-badge-tag">Flagship Product</span>
-            <img src="infinitykit_mockup.png" alt="InfinityKit digital mockup card visual" class="project-img" loading="lazy">
+        <div class="neo-card project-card-neo reveal">
+          <div class="project-visual-neo">
+            <img src="infinitykit_mockup.png" alt="InfinityKit digital mockup card visual" class="project-img-neo" loading="lazy">
           </div>
           
           <div class="project-details">
@@ -317,39 +337,39 @@
               InfinityKit is an all-in-one suite offering 100+ free digital utility applications. Features include PDF compressors, image converters, visual utilities, and productivity mini-tools. Computation executes entirely inside the browser locally to ensure absolute security and zero file uploads.
             </p>
             
-            <div class="project-tags">
-              <span class="tag accent">Next.js</span>
-              <span class="tag accent">Node.js</span>
-              <span class="tag">HTML</span>
-              <span class="tag">CSS</span>
-              <span class="tag">JavaScript</span>
+            <div class="project-tags-neo">
+              <span class="tag-neo accent">Next.js</span>
+              <span class="tag-neo accent">Node.js</span>
+              <span class="tag-neo">HTML</span>
+              <span class="tag-neo">CSS</span>
+              <span class="tag-neo">JavaScript</span>
             </div>
 
-            <div class="project-features">
-              <div class="feature-item">
-                <span class="feature-icon" aria-hidden="true">✓</span>
+            <div class="project-features-neo">
+              <div class="feature-item-neo">
+                <span class="feature-bullet-neo" aria-hidden="true"></span>
                 <span>100+ browser-native tools</span>
               </div>
-              <div class="feature-item">
-                <span class="feature-icon" aria-hidden="true">✓</span>
+              <div class="feature-item-neo">
+                <span class="feature-bullet-neo" aria-hidden="true"></span>
                 <span>Fast, responsive grid UI</span>
               </div>
-              <div class="feature-item">
-                <span class="feature-icon" aria-hidden="true">✓</span>
+              <div class="feature-item-neo">
+                <span class="feature-bullet-neo" aria-hidden="true"></span>
                 <span>Zero server logging tracking</span>
               </div>
-              <div class="feature-item">
-                <span class="feature-icon" aria-hidden="true">✓</span>
+              <div class="feature-item-neo">
+                <span class="feature-bullet-neo" aria-hidden="true"></span>
                 <span>Fully mobile-optimized</span>
               </div>
             </div>
 
             <div class="project-actions">
-              <a href="https://www.infinitykit.online" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+              <a href="https://www.infinitykit.online" target="_blank" rel="noopener noreferrer" class="btn-neo btn-neo-primary">
                 <span>Launch App</span>
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
               </a>
-              <a href="https://github.com/ananduep93/Infinity_Kit" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" aria-label="View InfinityKit on GitHub">
+              <a href="https://github.com/ananduep93/Infinity_Kit" target="_blank" rel="noopener noreferrer" class="btn-neo btn-neo-secondary" aria-label="View InfinityKit on GitHub">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
                 <span>Repository</span>
               </a>
@@ -369,13 +389,13 @@
           <h2 class="section-title">Academic Journey</h2>
         </div>
 
-        <div class="timeline reveal">
-          <div class="timeline-item">
-            <div class="timeline-dot" aria-hidden="true"></div>
-            <div class="glass-card timeline-card">
-              <span class="timeline-year">2026 - 2029 (Expected)</span>
-              <h3 class="timeline-degree">Bachelor of Computer Applications (BCA)</h3>
-              <p class="timeline-college">Don Bosco College, Mampetta</p>
+        <div class="timeline-neo reveal">
+          <div class="timeline-item-neo">
+            <div class="timeline-dot-neo" aria-hidden="true"></div>
+            <div class="neo-card timeline-card-neo">
+              <span class="timeline-year-neo">2026 - 2029 (Expected)</span>
+              <h3 class="timeline-degree-neo">Bachelor of Computer Applications (BCA)</h3>
+              <p class="timeline-college-neo">Don Bosco College, Mampetta</p>
               <p class="timeline-desc">
                 Currently in the Second Year, specializing in AI & Data Science. Studies focus on computer programming algorithms, database management architectures, data science statistics, and AI model implementations.
               </p>
@@ -395,60 +415,60 @@
           <h2 class="section-title">Certifications</h2>
         </div>
 
-        <div class="cert-grid">
+        <div class="cert-grid-neo">
           <!-- Cert 1: Claude Code 101 -->
-          <div class="glass-card cert-card reveal">
-            <div class="cert-top">
-              <div class="cert-org-icon" aria-hidden="true">💻</div>
-              <h3 class="cert-name">Claude Code 101</h3>
+          <div class="neo-card cert-card-neo reveal">
+            <div class="cert-top-neo">
+              <div class="cert-icon-neo" aria-hidden="true">💻</div>
+              <h3 class="cert-name-neo">Claude Code 101</h3>
               <p class="cert-org">Anthropic</p>
               <span class="cert-date">Issued: 2026</span>
             </div>
-            <button class="btn btn-secondary btn-verify" aria-label="View Claude Code 101 Certificate" onclick="openCertModal('cert_claude_code.png')">View Certificate</button>
+            <button class="btn-neo btn-neo-secondary btn-verify" aria-label="View Claude Code 101 Certificate" onclick="openCertModal('cert_claude_code.png')">View Certificate</button>
           </div>
 
           <!-- Cert 2: AI Fluency for Students -->
-          <div class="glass-card cert-card reveal">
-            <div class="cert-top">
-              <div class="cert-org-icon" aria-hidden="true">🎓</div>
-              <h3 class="cert-name">AI Fluency for Students</h3>
+          <div class="neo-card cert-card-neo reveal">
+            <div class="cert-top-neo">
+              <div class="cert-icon-neo" aria-hidden="true">🎓</div>
+              <h3 class="cert-name-neo">AI Fluency for Students</h3>
               <p class="cert-org">Anthropic</p>
               <span class="cert-date">Issued: 2026</span>
             </div>
-            <button class="btn btn-secondary btn-verify" aria-label="View AI Fluency for Students Certificate" onclick="openCertModal('cert_ai_fluency.png')">View Certificate</button>
+            <button class="btn-neo btn-neo-secondary btn-verify" aria-label="View AI Fluency for Students Certificate" onclick="openCertModal('cert_ai_fluency.png')">View Certificate</button>
           </div>
 
           <!-- Cert 3: NxtWave Build Gen AI Model -->
-          <div class="glass-card cert-card reveal">
-            <div class="cert-top">
-              <div class="cert-org-icon" aria-hidden="true">🛠️</div>
-              <h3 class="cert-name">Build Your Own Gen AI Model</h3>
+          <div class="neo-card cert-card-neo reveal">
+            <div class="cert-top-neo">
+              <div class="cert-icon-neo" aria-hidden="true">🛠️</div>
+              <h3 class="cert-name-neo">Build Your Own Gen AI Model</h3>
               <p class="cert-org">NxtWave</p>
               <span class="cert-date">Issued: Nov 02, 2025</span>
             </div>
-            <button class="btn btn-secondary btn-verify" aria-label="View NxtWave Gen AI Certificate" onclick="openCertModal('cert_nxtwave.png')">View Certificate</button>
+            <button class="btn-neo btn-neo-secondary btn-verify" aria-label="View NxtWave Gen AI Certificate" onclick="openCertModal('cert_nxtwave.png')">View Certificate</button>
           </div>
 
           <!-- Cert 4: be10x AI Tools Workshop -->
-          <div class="glass-card cert-card reveal">
-            <div class="cert-top">
-              <div class="cert-org-icon" aria-hidden="true">🔧</div>
-              <h3 class="cert-name">AI Tools & ChatGPT Workshop</h3>
+          <div class="neo-card cert-card-neo reveal">
+            <div class="cert-top-neo">
+              <div class="cert-icon-neo" aria-hidden="true">🔧</div>
+              <h3 class="cert-name-neo">AI Tools & ChatGPT Workshop</h3>
               <p class="cert-org">be10x</p>
               <span class="cert-date">Issued: May 17, 2026</span>
             </div>
-            <button class="btn btn-secondary btn-verify" aria-label="View be10x AI Tools Certificate" onclick="openCertModal('cert_be10x.png')">View Certificate</button>
+            <button class="btn-neo btn-neo-secondary btn-verify" aria-label="View be10x AI Tools Certificate" onclick="openCertModal('cert_be10x.png')">View Certificate</button>
           </div>
 
           <!-- Cert 5: Vibe Coding St. Joseph's -->
-          <div class="glass-card cert-card reveal">
-            <div class="cert-top">
-              <div class="cert-org-icon" aria-hidden="true">🏆</div>
-              <h3 class="cert-name">Vibe Coding - ENVI 8 Tech Fest</h3>
+          <div class="neo-card cert-card-neo reveal">
+            <div class="cert-top-neo">
+              <div class="cert-icon-neo" aria-hidden="true">🏆</div>
+              <h3 class="cert-name-neo">Vibe Coding - ENVI 8 Tech Fest</h3>
               <p class="cert-org">St. Joseph's College, Devagiri</p>
               <span class="cert-date">Issued: 2026</span>
             </div>
-            <button class="btn btn-secondary btn-verify" aria-label="View Vibe Coding Certificate" onclick="openCertModal('cert_vibe_coding.png')">View Certificate</button>
+            <button class="btn-neo btn-neo-secondary btn-verify" aria-label="View Vibe Coding Certificate" onclick="openCertModal('cert_vibe_coding.png')">View Certificate</button>
           </div>
         </div>
       </div>
@@ -464,25 +484,25 @@
           <h2 class="section-title">Achievements</h2>
         </div>
 
-        <div class="achieve-grid">
-          <div class="glass-card achieve-card reveal">
-            <div class="achieve-icon" aria-hidden="true">🚀</div>
+        <div class="achieve-grid-neo">
+          <div class="neo-card achieve-card-neo reveal">
+            <div class="achieve-icon-neo" aria-hidden="true">🚀</div>
             <h3 class="achieve-title">InfinityKit Platform Launch</h3>
             <p class="achieve-desc">
               Designed, built, and shipped InfinityKit online, integrating over 100 browser-native tools to optimize local processing speeds.
             </p>
           </div>
 
-          <div class="glass-card achieve-card reveal">
-            <div class="achieve-icon" aria-hidden="true">🛡️</div>
+          <div class="neo-card achieve-card-neo reveal">
+            <div class="achieve-icon-neo" aria-hidden="true">🛡️</div>
             <h3 class="achieve-title">Privacy-First Architecture</h3>
             <p class="achieve-desc">
               Engineered client-side compression and conversion tools, achieving zero-server retention profiles for ultimate security.
             </p>
           </div>
 
-          <div class="glass-card achieve-card reveal">
-            <div class="achieve-icon" aria-hidden="true">⚡</div>
+          <div class="neo-card achieve-card-neo reveal">
+            <div class="achieve-icon-neo" aria-hidden="true">⚡</div>
             <h3 class="achieve-title">Fluid Front-End Integration</h3>
             <p class="achieve-desc">
               Developed highly optimized CSS/JS templates, reducing browser rendering metrics and improving responsive UX layers.
@@ -502,60 +522,60 @@
           <h2 class="section-title">Get In Touch</h2>
         </div>
 
-        <div class="contact-layout reveal">
+        <div class="contact-layout-neo reveal">
           <div class="contact-info">
-            <h3 class="contact-title" style="font-size:1.8rem; font-weight:800;">Let's Connect</h3>
-            <p class="contact-desc">
+            <h3 class="contact-title" style="font-size:1.8rem; font-weight:800; margin-bottom: 20px;">Let's Connect</h3>
+            <p class="contact-desc" style="margin-bottom: 30px;">
               I am open to discussions regarding projects, developer internships, open source contributions, or opportunities in AI and Web Technologies. Feel free to contact me using the form or reach out directly.
             </p>
             
-            <div class="contact-details">
-              <div class="contact-item">
-                <div class="contact-icon-box" aria-hidden="true">✉</div>
+            <div class="contact-details-neo">
+              <div class="contact-item-neo">
+                <div class="contact-icon-box-neo" aria-hidden="true">✉</div>
                 <div>
-                  <span class="contact-label">Email</span>
-                  <span class="contact-val"><a href="mailto:ananduep93@gmail.com">ananduep93@gmail.com</a></span>
+                  <span class="contact-label" style="font-size:0.75rem; font-weight:700; text-transform:uppercase; color:var(--text-secondary); display:block;">Email</span>
+                  <span class="contact-val" style="font-weight:700;"><a href="mailto:ananduep93@gmail.com">ananduep93@gmail.com</a></span>
                 </div>
               </div>
 
-              <div class="contact-item">
-                <div class="contact-icon-box" aria-hidden="true">📞</div>
+              <div class="contact-item-neo">
+                <div class="contact-icon-box-neo" aria-hidden="true">📞</div>
                 <div>
-                  <span class="contact-label">Phone</span>
-                  <span class="contact-val"><a href="tel:8075480258">8075480258</a></span>
+                  <span class="contact-label" style="font-size:0.75rem; font-weight:700; text-transform:uppercase; color:var(--text-secondary); display:block;">Phone</span>
+                  <span class="contact-val" style="font-weight:700;"><a href="tel:8075480258">8075480258</a></span>
                 </div>
               </div>
 
-              <div class="contact-item">
-                <div class="contact-icon-box" aria-hidden="true">📍</div>
+              <div class="contact-item-neo">
+                <div class="contact-icon-box-neo" aria-hidden="true">📍</div>
                 <div>
-                  <span class="contact-label">Location</span>
-                  <span class="contact-val">Maranchatty, Mukkam, Kozhikode, Kerala</span>
+                  <span class="contact-label" style="font-size:0.75rem; font-weight:700; text-transform:uppercase; color:var(--text-secondary); display:block;">Location</span>
+                  <span class="contact-val" style="font-weight:700; color:var(--text-primary);">Maranchatty, Mukkam, Kozhikode, Kerala</span>
                 </div>
               </div>
             </div>
           </div>
 
-          <div class="glass-card contact-form">
-            <h3 class="form-title">Send a Message</h3>
+          <div class="neo-card form-card-neo">
+            <h3 class="form-title" style="margin-bottom: 24px;">Send a Message</h3>
             <form id="portfolio-contact-form" novalidate>
               <div class="form-group">
                 <label for="contact-name" class="form-label">Full Name</label>
-                <input type="text" id="contact-name" name="name" class="form-input" placeholder="Your Name" required>
+                <input type="text" id="contact-name" name="name" class="form-input-neo" placeholder="Your Name" required>
               </div>
               <div class="form-group">
                 <label for="contact-email" class="form-label">Email Address</label>
-                <input type="email" id="contact-email" name="email" class="form-input" placeholder="yourname@gmail.com" required>
+                <input type="email" id="contact-email" name="email" class="form-input-neo" placeholder="yourname@gmail.com" required>
               </div>
               <div class="form-group">
                 <label for="contact-subject" class="form-label">Subject</label>
-                <input type="text" id="contact-subject" name="subject" class="form-input" placeholder="Project Inquiries" required>
+                <input type="text" id="contact-subject" name="subject" class="form-input-neo" placeholder="Project Inquiries" required>
               </div>
               <div class="form-group">
                 <label for="contact-message" class="form-label">Message</label>
-                <textarea id="contact-message" name="message" class="form-input" placeholder="Detail your request..." required></textarea>
+                <textarea id="contact-message" name="message" class="form-input-neo" placeholder="Detail your request..." required></textarea>
               </div>
-              <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;">
+              <button type="submit" class="btn-neo btn-neo-primary" style="width: 100%; justify-content: center;">
                 <span>Send Message</span>
               </button>
             </form>
@@ -570,20 +590,22 @@
        FOOTER
        ========================================== -->
   <footer>
-    <div class="footer-content">
-      <div class="footer-logo">
-        ANANDU<span>.EP</span>
-      </div>
-      <div class="footer-copy">
-        &copy; 2026 Anandu EP. Designed and developed from scratch.
-      </div>
-      <div class="footer-socials">
-        <a href="https://github.com/ananduep93" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="GitHub Profile">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
-        </a>
-        <a href="https://www.linkedin.com/in/anandu-ep" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="LinkedIn Profile">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
-        </a>
+    <div class="container">
+      <div class="footer-bar-neo">
+        <div class="footer-logo" style="font-family:'Space Grotesk', sans-serif;">
+          ANANDU<span>.EP</span>
+        </div>
+        <div class="footer-copy">
+          &copy; 2026 Anandu EP. Rebuilt with Neomorphism design.
+        </div>
+        <div class="footer-socials">
+          <a href="https://github.com/ananduep93" target="_blank" rel="noopener noreferrer" class="social-btn-neo" aria-label="GitHub Profile" style="width:36px; height:36px; font-size:1rem;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+          </a>
+          <a href="https://www.linkedin.com/in/anandu-ep" target="_blank" rel="noopener noreferrer" class="social-btn-neo" aria-label="LinkedIn Profile" style="width:36px; height:36px; font-size:1rem;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+          </a>
+        </div>
       </div>
     </div>
   </footer>
@@ -594,13 +616,13 @@
   <!-- Submission Feedback Modal -->
   <div id="success-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title-text" aria-describedby="modal-desc-text">
     <div class="modal-overlay" tabindex="-1"></div>
-    <div class="glass-card modal-content">
-      <div class="modal-icon" aria-hidden="true">✔</div>
-      <h3 id="modal-title-text" class="modal-title">Connection Established</h3>
-      <p id="modal-desc-text" class="modal-msg">
+    <div class="glass-card modal-content" style="padding:30px;">
+      <div class="modal-icon" aria-hidden="true" style="margin-bottom:15px;">✔</div>
+      <h3 id="modal-title-text" class="modal-title" style="margin-bottom:10px;">Connection Established</h3>
+      <p id="modal-desc-text" class="modal-msg" style="margin-bottom:20px;">
         Thank you! Your message has been encrypted and received. Anandu will reach out to you shortly.
       </p>
-      <button class="btn btn-primary" id="modal-close-btn" style="width:100%; justify-content:center;">Close</button>
+      <button class="btn-neo btn-neo-primary" id="modal-close-btn" style="width:100%; justify-content:center;">Close</button>
     </div>
   </div>
 
