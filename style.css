@@ -292,7 +292,6 @@ header.scrolled .nav-bar-neo {
   cursor: pointer;
   box-shadow: var(--neo-btn-raised);
   border: 1px solid rgba(255, 255, 255, 0.4);
-  display: flex;
   align-items: center;
   justify-content: center;
   z-index: 1001;
