@@ -1,80 +1,52 @@
 /**
- * Anandu EP Portfolio Logic
- * Includes: Preloader, Canvas Particles, Typing Animation, Scroll Reveal, Form Security
+ * Anandu EP Portfolio Logic - High Performance & Interactive Animations Module
  */
 
 document.addEventListener('DOMContentLoaded', () => {
-  initPreloader();
+  initThemeToggle();
   initParticles();
   initTypewriter();
   initScrollReveal();
   initNavigation();
   initContactForm();
   initCertModals();
+  initAnimeAnimations();
+  initSpotlightShimmer();
+  initClickBurst();
+  initCard3DTilt();
+  initMagneticButtons();
+  initButtonMicroBounce();
 });
 
 // ==========================================
-// 1. Custom Preloader Sequence
+// 0. Light / Dark Mode Theme Toggle
 // ==========================================
-function initPreloader() {
-  const preloader = document.getElementById('preloader');
-  const progressBar = document.querySelector('.loader-bar');
-  const percentText = document.getElementById('percent-count');
-  const terminalBody = document.querySelector('.terminal-body');
+function initThemeToggle() {
+  const toggleBtn = document.getElementById('theme-toggle');
+  const savedTheme = localStorage.getItem('portfolio-theme') || 'dark';
 
-  const logs = [
-    "Establishing secure network socket...",
-    "Querying student repository: Anandu EP...",
-    "Specialization: BCA [AI & Data Science]...",
-    "Resolving Flagship asset: InfinityKit...",
-    "Compiling core stylesheet & logic...",
-    "Initializing neural particle canvas...",
-    "Portfolio build successful. Launching UI..."
-  ];
+  if (savedTheme === 'light') {
+    document.documentElement.setAttribute('data-theme', 'light');
+  } else {
+    document.documentElement.removeAttribute('data-theme');
+  }
 
-  let currentPercent = 0;
-  let logIndex = 0;
-  const totalDuration = 1800; // ms
-  const intervalTime = 18; // update every 18ms
-
-  // Print logs sequentially
-  const logInterval = setInterval(() => {
-    if (logIndex < logs.length) {
-      const logLine = document.createElement('div');
-      logLine.textContent = `> ${logs[logIndex]}`;
-      terminalBody.appendChild(logLine);
-      terminalBody.scrollTop = terminalBody.scrollHeight;
-      logIndex++;
-    }
-  }, totalDuration / logs.length);
-
-  // Numerical counter
-  const progressInterval = setInterval(() => {
-    currentPercent += 1;
-    if (currentPercent > 100) {
-      currentPercent = 100;
-    }
-    
-    progressBar.style.width = `${currentPercent}%`;
-    percentText.textContent = `${currentPercent}%`;
-
-    if (currentPercent >= 100) {
-      clearInterval(progressInterval);
-      clearInterval(logInterval);
-      
-      // Clear final logs and close
-      setTimeout(() => {
-        preloader.style.opacity = '0';
-        setTimeout(() => {
-          preloader.style.display = 'none';
-        }, 600);
-      }, 300);
-    }
-  }, intervalTime);
+  if (toggleBtn) {
+    toggleBtn.addEventListener('click', () => {
+      const currentTheme = document.documentElement.getAttribute('data-theme');
+      if (currentTheme === 'light') {
+        document.documentElement.removeAttribute('data-theme');
+        localStorage.setItem('portfolio-theme', 'dark');
+      } else {
+        document.documentElement.setAttribute('data-theme', 'light');
+        localStorage.setItem('portfolio-theme', 'light');
+      }
+    });
+  }
 }
 
 // ==========================================
-// 2. Interactive Canvas Particles Background
+// 1. Ambient 2D Floating Particles Background
 // ==========================================
 function initParticles() {
   const canvas = document.getElementById('particles-canvas');
@@ -82,416 +54,512 @@ function initParticles() {
   const ctx = canvas.getContext('2d');
 
   let particlesArray = [];
-  const isTouchDevice = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0) || (navigator.msMaxTouchPoints > 0);
-  const particleCount = isTouchDevice ? 30 : 85; // Less particles on mobile for speed
-  const connectionDistance = isTouchDevice ? 100 : 120; // Shorter connection lines on mobile
-  const mouse = {
-    x: null,
-    y: null,
-    radius: 150
-  };
-
-  // Resize canvas
-  let lastWidth = window.innerWidth;
-  let lastHeight = window.innerHeight;
+  const isTouchDevice = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0);
+  const particleCount = isTouchDevice ? 20 : 40; // High performance on mobile
+  const connectionDistance = 110;
 
   function resizeCanvas() {
-    const currentWidth = window.innerWidth;
-    const currentHeight = window.innerHeight;
-    
-    // Only resize if the width has changed, or if there is a major height change (greater than 120px)
-    // This prevents layout thrashing and shaking on mobile when the browser address bar collapses/expands.
-    if (currentWidth !== lastWidth || Math.abs(currentHeight - lastHeight) > 120) {
-      canvas.width = currentWidth;
-      canvas.height = currentHeight;
-      lastWidth = currentWidth;
-      lastHeight = currentHeight;
-      init();
-    }
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
   }
-  
-  // Set initial dimensions
-  canvas.width = window.innerWidth;
-  canvas.height = window.innerHeight;
-  window.addEventListener('resize', resizeCanvas);
+  resizeCanvas();
 
-  // Mouse move listener (only active on non-touch devices to save performance)
-  if (!isTouchDevice) {
-    window.addEventListener('mousemove', (e) => {
-      mouse.x = e.x;
-      mouse.y = e.y;
-    });
+  let resizeTimeout;
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeTimeout);
+    resizeTimeout = setTimeout(resizeCanvas, 200);
+  });
 
-    window.addEventListener('mouseleave', () => {
-      mouse.x = null;
-      mouse.y = null;
-    });
-  }
-
-  // Particle Class
   class Particle {
     constructor() {
       this.x = Math.random() * canvas.width;
       this.y = Math.random() * canvas.height;
-      this.size = Math.random() * 2 + 1; // 1 to 3px
-      this.speedX = (Math.random() - 0.5) * 0.45; // slightly slower for premium feel
-      this.speedY = (Math.random() - 0.5) * 0.45;
-      this.opacity = Math.random() * 0.5 + 0.3; // 0.3 to 0.8
+      this.size = Math.random() * 2 + 1;
+      this.speedX = (Math.random() - 0.5) * 0.4;
+      this.speedY = (Math.random() - 0.5) * 0.4;
+      this.color = Math.random() > 0.5 ? 'rgba(0, 242, 254, ' : 'rgba(168, 85, 247, ';
+      this.opacity = Math.random() * 0.4 + 0.2;
     }
 
     update() {
       this.x += this.speedX;
       this.y += this.speedY;
 
-      // Bounce on walls
-      if (this.x < 0 || this.x > canvas.width) this.speedX = -this.speedX;
-      if (this.y < 0 || this.y > canvas.height) this.speedY = -this.speedY;
-
-      // Mouse interactive push/pull (only on desktop/mouse devices)
-      if (!isTouchDevice && mouse.x !== null && mouse.y !== null) {
-        let dx = mouse.x - this.x;
-        let dy = mouse.y - this.y;
-        let distance = Math.sqrt(dx * dx + dy * dy);
-        if (distance < mouse.radius) {
-          const force = (mouse.radius - distance) / mouse.radius;
-          const angle = Math.atan2(dy, dx);
-          // Gently push particles away
-          this.x -= Math.cos(angle) * force * 1.5;
-          this.y -= Math.sin(angle) * force * 1.5;
-        }
-      }
+      if (this.x < 0 || this.x > canvas.width) this.speedX *= -1;
+      if (this.y < 0 || this.y > canvas.height) this.speedY *= -1;
     }
 
     draw() {
+      ctx.fillStyle = `${this.color}${this.opacity})`;
       ctx.beginPath();
       ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(14, 165, 233, ${this.opacity * 0.75})`; // Sky Blue particles
       ctx.fill();
     }
   }
 
-  // Populate particles
-  function init() {
+  function createParticles() {
     particlesArray = [];
     for (let i = 0; i < particleCount; i++) {
       particlesArray.push(new Particle());
     }
   }
-  init();
+  createParticles();
 
-  // Animation Loop
   function animate() {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
-    
     for (let i = 0; i < particlesArray.length; i++) {
       particlesArray[i].update();
       particlesArray[i].draw();
+
+      for (let j = i + 1; j < particlesArray.length; j++) {
+        let dx = particlesArray[i].x - particlesArray[j].x;
+        let dy = particlesArray[i].y - particlesArray[j].y;
+        let dist = Math.sqrt(dx * dx + dy * dy);
+
+        if (dist < connectionDistance) {
+          let alpha = (1 - (dist / connectionDistance)) * 0.15;
+          ctx.strokeStyle = `rgba(0, 242, 254, ${alpha})`;
+          ctx.lineWidth = 0.8;
+          ctx.beginPath();
+          ctx.moveTo(particlesArray[i].x, particlesArray[i].y);
+          ctx.lineTo(particlesArray[j].x, particlesArray[j].y);
+          ctx.stroke();
+        }
+      }
     }
-    
-    connectParticles();
     requestAnimationFrame(animate);
   }
   animate();
-
-  // Connect particles close to each other
-  function connectParticles() {
-    for (let a = 0; a < particlesArray.length; a++) {
-      for (let b = a + 1; b < particlesArray.length; b++) {
-        let dx = particlesArray[a].x - particlesArray[b].x;
-        let dy = particlesArray[a].y - particlesArray[b].y;
-        let distance = Math.sqrt(dx * dx + dy * dy);
-
-        if (distance < connectionDistance) {
-          // Fade connection line opacity based on distance
-          let opacity = (1 - (distance / connectionDistance)) * 0.12;
-          ctx.strokeStyle = `rgba(37, 99, 235, ${opacity * 0.8})`; // Blue connection line
-          ctx.lineWidth = 1;
-          ctx.beginPath();
-          ctx.moveTo(particlesArray[a].x, particlesArray[a].y);
-          ctx.lineTo(particlesArray[b].x, particlesArray[b].y);
-          ctx.stroke();
-        }
-      }
-
-      // Draw connection to mouse cursor (only on desktop/mouse devices)
-      if (!isTouchDevice && mouse.x !== null && mouse.y !== null) {
-        let dx = particlesArray[a].x - mouse.x;
-        let dy = particlesArray[a].y - mouse.y;
-        let distance = Math.sqrt(dx * dx + dy * dy);
-        if (distance < mouse.radius) {
-          let opacity = (1 - (distance / mouse.radius)) * 0.22;
-          ctx.strokeStyle = `rgba(99, 102, 241, ${opacity * 0.8})`; // Indigo connection to cursor
-          ctx.lineWidth = 1;
-          ctx.beginPath();
-          ctx.moveTo(particlesArray[a].x, particlesArray[a].y);
-          ctx.lineTo(mouse.x, mouse.y);
-          ctx.stroke();
-        }
-      }
-    }
-  }
 }
 
 // ==========================================
-// 3. Typewriter Subtitle Animation
+// 2. Typing Animation Effect for Hero Section
 // ==========================================
 function initTypewriter() {
-  const textEl = document.querySelector('.typing-text');
-  if (!textEl) return;
+  const element = document.querySelector('.typing-text') || document.getElementById('typing-text');
+  if (!element) return;
 
-  const roles = [
-    "Second-Year BCA Student",
-    "AI & Data Science Student",
-    "Web Developer"
+  const words = [
+    "Flutter & Mobile App Developer",
+    "Python & Backend Developer",
+    "Full-Stack Web Developer",
+    "Cybersecurity & AI Enthusiast"
   ];
-  
-  let roleIndex = 0;
+  let wordIndex = 0;
   let charIndex = 0;
   let isDeleting = false;
-  let typingSpeed = 100;
+  let typeSpeed = 90;
 
   function type() {
-    const currentRole = roles[roleIndex];
-    
+    const currentWord = words[wordIndex];
     if (isDeleting) {
-      textEl.textContent = currentRole.substring(0, charIndex - 1);
+      element.textContent = currentWord.substring(0, charIndex - 1);
       charIndex--;
-      typingSpeed = 50; // faster deletion
+      typeSpeed = 40;
     } else {
-      textEl.textContent = currentRole.substring(0, charIndex + 1);
+      element.textContent = currentWord.substring(0, charIndex + 1);
       charIndex++;
-      typingSpeed = 120; // natural typing speed
+      typeSpeed = 90;
     }
 
-    if (!isDeleting && charIndex === currentRole.length) {
+    if (!isDeleting && charIndex === currentWord.length) {
       isDeleting = true;
-      typingSpeed = 2200; // wait at full text
+      typeSpeed = 2000;
     } else if (isDeleting && charIndex === 0) {
       isDeleting = false;
-      roleIndex = (roleIndex + 1) % roles.length;
-      typingSpeed = 400; // brief pause before next word
+      wordIndex = (wordIndex + 1) % words.length;
+      typeSpeed = 400;
     }
 
-    setTimeout(type, typingSpeed);
+    setTimeout(type, typeSpeed);
   }
 
-  setTimeout(type, 1000); // delay start
+  type();
 }
 
 // ==========================================
-// 4. Scroll Reveal & Skill Progress Observables
+// 3. Top Scroll Reading Progress Bar
 // ==========================================
 function initScrollReveal() {
-  const reveals = document.querySelectorAll('.reveal');
-  const progressBars = document.querySelectorAll('.skill-progress-bar');
-
-  // Reveal elements on scroll
-  const revealObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('active');
-        revealObserver.unobserve(entry.target);
-      }
-    });
-  }, {
-    threshold: 0.15,
-    rootMargin: "0px 0px -50px 0px"
-  });
-
-  reveals.forEach(reveal => revealObserver.observe(reveal));
-
-  // Animate skill bars when visible
-  const skillObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        const bar = entry.target;
-        const targetPercent = bar.getAttribute('data-percent');
-        bar.style.width = `${targetPercent}%`;
-        skillObserver.unobserve(bar);
-      }
-    });
-  }, {
-    threshold: 0.2
-  });
-
-  progressBars.forEach(bar => skillObserver.observe(bar));
+  const progressBar = document.getElementById('scroll-progress-bar');
+  window.addEventListener('scroll', () => {
+    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = maxScroll > 0 ? (window.scrollY / maxScroll) * 100 : 0;
+    if (progressBar) progressBar.style.width = `${progress}%`;
+  }, { passive: true });
 }
 
 // ==========================================
-// 5. Header Nav & Mobile Menu Trigger
+// 4. Mobile Hamburger Navigation Toggle & Smooth Link Click
 // ==========================================
 function initNavigation() {
-  const header = document.querySelector('header');
-  const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
-  const navLinks = document.querySelector('.nav-links');
+  const toggle = document.querySelector('.mobile-menu-btn') || document.querySelector('.mobile-toggle-neo');
+  const navLinks = document.querySelector('.nav-links') || document.querySelector('#nav-links-list') || document.querySelector('.nav-links-neo');
   const links = document.querySelectorAll('.nav-link');
-  const sections = document.querySelectorAll('section');
-  const backToTop = document.getElementById('back-to-top');
 
-  // Change header styling on scroll
-  window.addEventListener('scroll', () => {
-    if (window.scrollY > 50) {
-      header.classList.add('scrolled');
-      backToTop.classList.add('visible');
-    } else {
-      header.classList.remove('scrolled');
-      backToTop.classList.remove('visible');
-    }
-
-    // Nav link highlighting on scroll
-    let current = "";
-    sections.forEach(section => {
-      const sectionTop = section.offsetTop;
-      const sectionHeight = section.clientHeight;
-      if (pageYOffset >= (sectionTop - 250)) {
-        current = section.getAttribute('id');
-      }
+  if (toggle && navLinks) {
+    toggle.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+      toggle.classList.toggle('active');
     });
 
     links.forEach(link => {
-      link.classList.remove('active');
-      if (link.getAttribute('href').slice(1) === current) {
-        link.classList.add('active');
-      }
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('active');
+        toggle.classList.remove('active');
+      });
     });
-  });
-
-  // Mobile Menu Toggle
-  mobileMenuBtn.addEventListener('click', () => {
-    const isOpened = mobileMenuBtn.getAttribute('aria-expanded') === 'true';
-    mobileMenuBtn.setAttribute('aria-expanded', !isOpened);
-    navLinks.classList.toggle('active');
-    
-    // Toggle menu icon
-    if (!isOpened) {
-      mobileMenuBtn.innerHTML = '&#x2715;'; // Close sign
-    } else {
-      mobileMenuBtn.innerHTML = '&#x2630;'; // Hamburger
-    }
-  });
-
-  // Close mobile menu on link click
-  links.forEach(link => {
-    link.addEventListener('click', () => {
-      navLinks.classList.remove('active');
-      mobileMenuBtn.setAttribute('aria-expanded', 'false');
-      mobileMenuBtn.innerHTML = '&#x2630;';
-    });
-  });
-
-  // Back to top scroll click
-  backToTop.addEventListener('click', () => {
-    window.scrollTo({
-      top: 0,
-      behavior: 'smooth'
-    });
-  });
+  }
 }
 
 // ==========================================
-// 6. XSS Sanitization & Form Handling
+// 5. Contact Form Security & Confetti Burst
 // ==========================================
 function initContactForm() {
-  const form = document.getElementById('portfolio-contact-form');
-  const modal = document.getElementById('success-modal');
-  const modalClose = document.getElementById('modal-close-btn');
-  const modalOverlay = document.querySelector('.modal-overlay');
+  const form = document.getElementById('contact-form');
+  const modal = document.getElementById('contact-modal');
+  const closeBtn = document.getElementById('modal-close-btn');
 
   if (!form) return;
-
-  // Sanitize values to prevent XSS
-  function sanitizeInput(str) {
-    return str
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;")
-      .replace(/'/g, "&#x27;")
-      .replace(/\//g, "&#x2F;");
-  }
 
   form.addEventListener('submit', (e) => {
     e.preventDefault();
 
-    const nameInput = document.getElementById('contact-name');
-    const emailInput = document.getElementById('contact-email');
-    const subjectInput = document.getElementById('contact-subject');
-    const messageInput = document.getElementById('contact-message');
-
-    // Validation
-    const name = nameInput.value.trim();
-    const email = emailInput.value.trim();
-    const subject = subjectInput.value.trim();
-    const message = messageInput.value.trim();
-
-    if (!name || !email || !subject || !message) {
-      alert("Please fill in all inputs before submitting.");
-      return;
+    // Trigger Confetti Burst
+    if (typeof confetti === 'function') {
+      confetti({
+        particleCount: 85,
+        spread: 70,
+        origin: { y: 0.7 },
+        colors: ['#00f2fe', '#3b82f6', '#a855f7', '#38bdf8']
+      });
     }
 
-    // Email regex validation
-    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailPattern.test(email)) {
-      alert("Please specify a valid email address.");
-      return;
-    }
-
-    // Sanitize values
-    const sanitizedData = {
-      name: sanitizeInput(name),
-      email: sanitizeInput(email),
-      subject: sanitizeInput(subject),
-      message: sanitizeInput(message)
-    };
-
-    console.log("Sanitized submission packet:", sanitizedData);
-
-    // Mock submission successful feedback
-    modal.classList.add('active');
+    if (modal) modal.classList.add('active');
     form.reset();
   });
 
-  // Close feedback modal
-  function closeModal() {
-    modal.classList.remove('active');
+  if (closeBtn && modal) {
+    closeBtn.addEventListener('click', () => {
+      modal.classList.remove('active');
+    });
   }
-
-  if (modalClose) modalClose.addEventListener('click', closeModal);
-  if (modalOverlay) modalOverlay.addEventListener('click', closeModal);
 }
 
 // ==========================================
-// 7. Interactive Certificate Image Modals
+// 6. Certificate Modal Viewer & Global Trigger
 // ==========================================
+window.openCertModal = function(imgSrc, certTitle, certIssue) {
+  const modal = document.getElementById('cert-modal');
+  const certImg = document.getElementById('cert-modal-img');
+  const title = document.getElementById('cert-modal-title');
+  const issue = document.getElementById('cert-modal-issue');
+
+  if (certImg) certImg.src = imgSrc || 'profile.png';
+  if (title && certTitle) title.textContent = certTitle;
+  if (issue && certIssue) issue.textContent = certIssue;
+  if (modal) modal.classList.add('active');
+
+  if (typeof anime !== 'undefined' && modal) {
+    anime({
+      targets: modal.querySelector('.modal-content'),
+      scale: [0.85, 1],
+      opacity: [0, 1],
+      duration: 350,
+      easing: 'easeOutCubic'
+    });
+  }
+};
+
 function initCertModals() {
-  const modal = document.createElement('div');
-  modal.id = 'cert-image-modal';
-  modal.className = 'modal';
-  modal.setAttribute('role', 'dialog');
-  modal.setAttribute('aria-modal', 'true');
-  modal.innerHTML = `
-    <div class="modal-overlay" tabindex="-1"></div>
-    <div class="modal-content" style="max-width: 820px; width: 95%; padding: 24px; position: relative;">
-      <button id="cert-modal-close" style="position: absolute; top: 12px; right: 16px; background: none; border: none; font-size: 1.8rem; cursor: pointer; color: var(--text-primary); z-index: 100; font-weight: bold; line-height: 1;" aria-label="Close Certificate">&times;</button>
-      <img id="cert-modal-img" src="" alt="Certificate View" style="width: 100%; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.12); display: block; margin-top: 10px;">
-    </div>
-  `;
-  document.body.appendChild(modal);
+  const modal = document.getElementById('cert-modal');
+  const closeBtn = document.getElementById('cert-modal-close');
+  const overlay = document.getElementById('cert-modal-overlay');
 
-  const certImg = modal.querySelector('#cert-modal-img');
-  const closeBtn = modal.querySelector('#cert-modal-close');
-  const overlay = modal.querySelector('.modal-overlay');
-
-  window.openCertModal = function(imagePath) {
-    certImg.src = imagePath;
-    modal.classList.add('active');
-  };
+  if (!modal) return;
 
   function closeCertModal() {
     modal.classList.remove('active');
-    setTimeout(() => { certImg.src = ''; }, 300);
   }
 
-  closeBtn.addEventListener('click', closeCertModal);
-  overlay.addEventListener('click', closeCertModal);
+  if (closeBtn) closeBtn.addEventListener('click', closeCertModal);
+  if (overlay) overlay.addEventListener('click', closeCertModal);
+}
+
+// ==========================================
+// 7. Portfolio Scrolling & Staggered Animations
+// ==========================================
+function initAnimeAnimations() {
+  if (typeof anime === 'undefined') return;
+
+  // Floating Hero Badge
+  const heroBadge = document.querySelector('.hero-neo-badge');
+  if (heroBadge) {
+    anime({
+      targets: heroBadge,
+      translateY: [-3, 3],
+      duration: 2200,
+      direction: 'alternate',
+      loop: true,
+      easing: 'easeInOutSine'
+    });
+  }
+
+  // Smooth Staggered Scroll Reveals
+  const revealElements = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        anime({
+          targets: entry.target,
+          translateY: [30, 0],
+          opacity: [0, 1],
+          duration: 750,
+          easing: 'easeOutCubic'
+        });
+
+        const childCards = entry.target.querySelectorAll('.neo-glass-card, .project-card-neo, .cert-card-neo, .status-card-neo, .timeline-card-neo');
+        if (childCards.length > 0) {
+          anime({
+            targets: childCards,
+            translateY: [25, 0],
+            opacity: [0, 1],
+            delay: anime.stagger(100),
+            duration: 700,
+            easing: 'easeOutQuad',
+            complete: () => {
+              childCards.forEach(c => {
+                c.style.transform = '';
+              });
+            }
+          });
+        }
+
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  revealElements.forEach(el => observer.observe(el));
+
+  // Skill Bar Fills
+  const skillCards = document.querySelectorAll('.skill-card-neo');
+  const skillObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const bar = entry.target.querySelector('.skill-progress-bar-neo');
+        const percentText = entry.target.querySelector('.skill-percent');
+
+        if (bar) {
+          const targetPercent = parseInt(bar.getAttribute('data-percent'), 10) || 0;
+          anime({
+            targets: bar,
+            width: [0, `${targetPercent}%`],
+            duration: 1400,
+            easing: 'easeOutQuart'
+          });
+
+          if (percentText) {
+            const counterObj = { val: 0 };
+            anime({
+              targets: counterObj,
+              val: targetPercent,
+              round: 1,
+              duration: 1400,
+              easing: 'easeOutExpo',
+              update: () => {
+                percentText.textContent = `${counterObj.val}%`;
+              }
+            });
+          }
+        }
+        skillObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.2 });
+
+  skillCards.forEach(card => skillObserver.observe(card));
+
+  // Metric Roll-Up Counter
+  const metricCards = document.querySelectorAll('.status-card-neo, .metric-card-neo');
+  const metricObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const numEl = entry.target.querySelector('.status-value, .metric-num-neo');
+        if (numEl) {
+          const rawText = numEl.textContent.trim();
+          const targetNum = parseInt(rawText.replace(/\D/g, ''), 10);
+          if (!isNaN(targetNum) && targetNum > 0) {
+            const suffix = rawText.replace(/[0-9]/g, '');
+            const counterObj = { val: 0 };
+            anime({
+              targets: counterObj,
+              val: targetNum,
+              round: 1,
+              duration: 1600,
+              easing: 'easeOutExpo',
+              update: () => {
+                numEl.textContent = `${counterObj.val}${suffix}`;
+              }
+            });
+          }
+        }
+        metricObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.3 });
+
+  metricCards.forEach(card => metricObserver.observe(card));
+}
+
+// ==========================================
+// 8. Card Spotlight Glow Shimmer
+// ==========================================
+function initSpotlightShimmer() {
+  const cards = document.querySelectorAll('.neo-glass-card, .project-card-neo, .cert-card-neo, .status-card-neo');
+  cards.forEach(card => {
+    card.addEventListener('mousemove', (e) => {
+      const rect = card.getBoundingClientRect();
+      card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+      card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+    }, { passive: true });
+  });
+}
+
+// ==========================================
+// 9. Interactive Click Ripple Burst Animation
+// ==========================================
+function initClickBurst() {
+  window.addEventListener('click', (e) => {
+    const clickRipple = document.createElement('div');
+    clickRipple.className = 'click-ripple-effect';
+    clickRipple.style.left = `${e.clientX}px`;
+    clickRipple.style.top = `${e.clientY}px`;
+    document.body.appendChild(clickRipple);
+
+    if (typeof anime !== 'undefined') {
+      anime({
+        targets: clickRipple,
+        width: [0, 80],
+        height: [0, 80],
+        opacity: [0.8, 0],
+        duration: 650,
+        easing: 'easeOutExpo',
+        complete: () => clickRipple.remove()
+      });
+    } else {
+      setTimeout(() => clickRipple.remove(), 650);
+    }
+  });
+}
+
+// ==========================================
+// 10. Interactive 3D Card Parallax Tilt on Hover
+// ==========================================
+function initCard3DTilt() {
+  if ('ontouchstart' in window) return; // Skip 3D tilt on touch screens for clean scrolling
+
+  const cards = document.querySelectorAll('.neo-glass-card, .project-card-neo, .cert-card-neo, .status-card-neo');
+  cards.forEach(card => {
+    card.addEventListener('mousemove', (e) => {
+      const rect = card.getBoundingClientRect();
+      const x = e.clientX - rect.left - rect.width / 2;
+      const y = e.clientY - rect.top - rect.height / 2;
+
+      const rotateX = (-y / (rect.height / 2)) * 6; // Deg tilt
+      const rotateY = (x / (rect.width / 2)) * 6;
+
+      if (typeof anime !== 'undefined') {
+        anime({
+          targets: card,
+          rotateX: rotateX,
+          rotateY: rotateY,
+          scale: 1.018,
+          duration: 250,
+          easing: 'easeOutQuad'
+        });
+      }
+    });
+
+    card.addEventListener('mouseleave', () => {
+      if (typeof anime !== 'undefined') {
+        anime({
+          targets: card,
+          rotateX: 0,
+          rotateY: 0,
+          scale: 1,
+          duration: 600,
+          easing: 'easeOutElastic(1, .5)'
+        });
+      }
+    });
+  });
+}
+
+// ==========================================
+// 11. Interactive Magnetic Button Proximity Pull
+// ==========================================
+function initMagneticButtons() {
+  if ('ontouchstart' in window) return;
+
+  const magneticElements = document.querySelectorAll('.btn-neo, .social-btn-neo, .logo, .mobile-menu-btn');
+  magneticElements.forEach(el => {
+    el.addEventListener('mousemove', (e) => {
+      const rect = el.getBoundingClientRect();
+      const x = e.clientX - rect.left - rect.width / 2;
+      const y = e.clientY - rect.top - rect.height / 2;
+
+      if (typeof anime !== 'undefined') {
+        anime({
+          targets: el,
+          translateX: x * 0.28,
+          translateY: y * 0.28,
+          duration: 200,
+          easing: 'easeOutQuad'
+        });
+      }
+    });
+
+    el.addEventListener('mouseleave', () => {
+      if (typeof anime !== 'undefined') {
+        anime({
+          targets: el,
+          translateX: 0,
+          translateY: 0,
+          duration: 550,
+          easing: 'easeOutElastic(1, .4)'
+        });
+      }
+    });
+  });
+}
+
+// ==========================================
+// 12. Button Micro-Bounce on Click / Tap
+// ==========================================
+function initButtonMicroBounce() {
+  const buttons = document.querySelectorAll('.btn-neo, .social-btn-neo, .nav-link, .mobile-menu-btn, .project-card-neo');
+  buttons.forEach(btn => {
+    btn.addEventListener('mousedown', () => {
+      if (typeof anime !== 'undefined') {
+        anime({
+          targets: btn,
+          scale: 0.94,
+          duration: 120,
+          easing: 'easeOutQuad'
+        });
+      }
+    });
+
+    btn.addEventListener('mouseup', () => {
+      if (typeof anime !== 'undefined') {
+        anime({
+          targets: btn,
+          scale: 1,
+          duration: 350,
+          easing: 'easeOutElastic(1, .5)'
+        });
+      }
+    });
+  });
 }

@@ -54,25 +54,10 @@
 </head>
 <body>
 
-  <!-- 1. Custom Preloader Screen -->
-  <div id="preloader" role="progressbar" aria-label="Loading Anandu's Portfolio">
-    <div class="loader-container">
-      <div class="loader-percentage" id="percent-count">0%</div>
-      <div class="loader-terminal">
-        <div class="terminal-header">
-          <span class="terminal-dot red"></span>
-          <span class="terminal-dot yellow"></span>
-          <span class="terminal-dot green"></span>
-        </div>
-        <div class="terminal-body" aria-live="polite"></div>
-      </div>
-      <div class="loader-bar-bg">
-        <div class="loader-bar"></div>
-      </div>
-    </div>
-  </div>
+  <!-- 0. Scroll Progress Bar -->
+  <div id="scroll-progress-bar"></div>
 
-  <!-- 2. Interactive Canvas Particles Background -->
+  <!-- 1. Lightweight 2D Ambient Particles Background -->
   <canvas id="particles-canvas"></canvas>
 
   <!-- 3. Navigation Header (Floating Capsule) -->
@@ -97,6 +82,11 @@
           <a href="#certifications" class="nav-link">Certifications</a>
           <a href="#contact" class="nav-link">Contact</a>
         </nav>
+
+        <button class="theme-toggle-btn" id="theme-toggle" aria-label="Toggle Theme">
+          <svg class="sun-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+          <svg class="moon-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+        </button>
       </div>
     </div>
   </header>
@@ -415,60 +405,60 @@
           <h2 class="section-title">Certifications</h2>
         </div>
 
-        <div class="cert-grid-neo">
+        <div class="cert-grid-neo reveal">
           <!-- Cert 1: Claude Code 101 -->
-          <div class="neo-glass-card cert-card-neo reveal">
+          <div class="neo-glass-card cert-card-neo">
             <div class="cert-top-neo">
               <div class="cert-icon-neo" aria-hidden="true">💻</div>
               <h3 class="cert-name-neo">Claude Code 101</h3>
               <p class="cert-org">Anthropic</p>
               <span class="cert-date">Issued: 2026</span>
             </div>
-            <button class="btn-neo btn-neo-secondary btn-verify" aria-label="View Claude Code 101 Certificate" onclick="openCertModal('cert_claude_code.png')">View Certificate</button>
+            <button class="btn-neo btn-neo-secondary btn-verify" aria-label="View Claude Code 101 Certificate" onclick="openCertModal('cert_claude_code.png', 'Claude Code 101', 'Anthropic')">View Certificate</button>
           </div>
 
           <!-- Cert 2: AI Fluency for Students -->
-          <div class="neo-glass-card cert-card-neo reveal">
+          <div class="neo-glass-card cert-card-neo">
             <div class="cert-top-neo">
               <div class="cert-icon-neo" aria-hidden="true">🎓</div>
               <h3 class="cert-name-neo">AI Fluency for Students</h3>
               <p class="cert-org">Anthropic</p>
               <span class="cert-date">Issued: 2026</span>
             </div>
-            <button class="btn-neo btn-neo-secondary btn-verify" aria-label="View AI Fluency for Students Certificate" onclick="openCertModal('cert_ai_fluency.png')">View Certificate</button>
+            <button class="btn-neo btn-neo-secondary btn-verify" aria-label="View AI Fluency for Students Certificate" onclick="openCertModal('cert_ai_fluency.png', 'AI Fluency for Students', 'Anthropic')">View Certificate</button>
           </div>
 
           <!-- Cert 3: NxtWave Build Gen AI Model -->
-          <div class="neo-glass-card cert-card-neo reveal">
+          <div class="neo-glass-card cert-card-neo">
             <div class="cert-top-neo">
               <div class="cert-icon-neo" aria-hidden="true">🛠️</div>
               <h3 class="cert-name-neo">Build Your Own Gen AI Model</h3>
               <p class="cert-org">NxtWave</p>
               <span class="cert-date">Issued: Nov 02, 2025</span>
             </div>
-            <button class="btn-neo btn-neo-secondary btn-verify" aria-label="View NxtWave Gen AI Certificate" onclick="openCertModal('cert_nxtwave.png')">View Certificate</button>
+            <button class="btn-neo btn-neo-secondary btn-verify" aria-label="View NxtWave Gen AI Certificate" onclick="openCertModal('cert_nxtwave.png', 'Build Your Own Gen AI Model', 'NxtWave')">View Certificate</button>
           </div>
 
           <!-- Cert 4: be10x AI Tools Workshop -->
-          <div class="neo-glass-card cert-card-neo reveal">
+          <div class="neo-glass-card cert-card-neo">
             <div class="cert-top-neo">
               <div class="cert-icon-neo" aria-hidden="true">🔧</div>
               <h3 class="cert-name-neo">AI Tools & ChatGPT Workshop</h3>
               <p class="cert-org">be10x</p>
               <span class="cert-date">Issued: May 17, 2026</span>
             </div>
-            <button class="btn-neo btn-neo-secondary btn-verify" aria-label="View be10x AI Tools Certificate" onclick="openCertModal('cert_be10x.png')">View Certificate</button>
+            <button class="btn-neo btn-neo-secondary btn-verify" aria-label="View be10x AI Tools Certificate" onclick="openCertModal('cert_be10x.png', 'AI Tools & ChatGPT Workshop', 'be10x')">View Certificate</button>
           </div>
 
           <!-- Cert 5: Vibe Coding St. Joseph's -->
-          <div class="neo-glass-card cert-card-neo reveal">
+          <div class="neo-glass-card cert-card-neo">
             <div class="cert-top-neo">
               <div class="cert-icon-neo" aria-hidden="true">🏆</div>
               <h3 class="cert-name-neo">Vibe Coding - ENVI 8 Tech Fest</h3>
               <p class="cert-org">St. Joseph's College, Devagiri</p>
               <span class="cert-date">Issued: 2026</span>
             </div>
-            <button class="btn-neo btn-neo-secondary btn-verify" aria-label="View Vibe Coding Certificate" onclick="openCertModal('cert_vibe_coding.png')">View Certificate</button>
+            <button class="btn-neo btn-neo-secondary btn-verify" aria-label="View Vibe Coding Certificate" onclick="openCertModal('cert_vibe_coding.png', 'Vibe Coding - ENVI 8 Tech Fest', 'St. Joseph\'s College, Devagiri')">View Certificate</button>
           </div>
         </div>
       </div>
@@ -613,6 +603,19 @@
   <!-- Floating Elements -->
   <button id="back-to-top" aria-label="Scroll back to top">↑</button>
 
+  <!-- Certificate Verification Lightbox Modal -->
+  <div id="cert-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="cert-modal-title">
+    <div class="modal-overlay" id="cert-modal-overlay"></div>
+    <div class="modal-content" style="padding: 28px; max-width: 550px; width: 92%; position: relative; z-index: 10; text-align: center;">
+      <button class="btn-neo" id="cert-modal-close" style="position: absolute; top: 15px; right: 15px; padding: 6px 12px; font-size: 1.2rem; min-height: 34px;" aria-label="Close modal">&times;</button>
+      <h3 id="cert-modal-title" style="font-size: 1.35rem; margin-bottom: 6px; color: var(--text-primary);">Certificate Verification</h3>
+      <p id="cert-modal-issue" style="font-size: 0.9rem; color: var(--accent-cyan); margin-bottom: 20px; font-weight: 600;">Issued Credential</p>
+      <div style="background: rgba(0,0,0,0.3); border-radius: 16px; padding: 15px; border: var(--glass-border);">
+        <img id="cert-modal-img" src="" alt="Certificate Preview" style="max-width: 100%; max-height: 380px; object-fit: contain; border-radius: 10px; box-shadow: 0 8px 24px rgba(0,0,0,0.5);" />
+      </div>
+    </div>
+  </div>
+
   <!-- Submission Feedback Modal -->
   <div id="success-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title-text" aria-describedby="modal-desc-text">
     <div class="modal-overlay" tabindex="-1"></div>
@@ -626,7 +629,9 @@
     </div>
   </div>
 
-  <!-- JavaScript Code -->
+  <!-- JavaScript Libraries & Application Code -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.2/anime.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
