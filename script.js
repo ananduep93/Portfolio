@@ -105,6 +105,8 @@ function initParticles() {
   }
   createParticles();
 
+  const connectionDistanceSq = connectionDistance * connectionDistance;
+
   function animate() {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     for (let i = 0; i < particlesArray.length; i++) {
@@ -114,9 +116,10 @@ function initParticles() {
       for (let j = i + 1; j < particlesArray.length; j++) {
         let dx = particlesArray[i].x - particlesArray[j].x;
         let dy = particlesArray[i].y - particlesArray[j].y;
-        let dist = Math.sqrt(dx * dx + dy * dy);
+        let distSq = dx * dx + dy * dy;
 
-        if (dist < connectionDistance) {
+        if (distSq < connectionDistanceSq) {
+          let dist = Math.sqrt(distSq);
           let alpha = (1 - (dist / connectionDistance)) * 0.15;
           ctx.strokeStyle = `rgba(0, 242, 254, ${alpha})`;
           ctx.lineWidth = 0.8;
@@ -182,10 +185,31 @@ function initTypewriter() {
 // ==========================================
 function initScrollReveal() {
   const progressBar = document.getElementById('scroll-progress-bar');
+  let ticking = false;
+  let maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+
+  window.addEventListener('resize', () => {
+    maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+  }, { passive: true });
+
+  let isScrollingTimer = null;
   window.addEventListener('scroll', () => {
-    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-    const progress = maxScroll > 0 ? (window.scrollY / maxScroll) * 100 : 0;
-    if (progressBar) progressBar.style.width = `${progress}%`;
+    if (!document.body.classList.contains('is-scrolling')) {
+      document.body.classList.add('is-scrolling');
+    }
+    clearTimeout(isScrollingTimer);
+    isScrollingTimer = setTimeout(() => {
+      document.body.classList.remove('is-scrolling');
+    }, 120);
+
+    if (progressBar && !ticking) {
+      requestAnimationFrame(() => {
+        const progress = maxScroll > 0 ? window.scrollY / maxScroll : 0;
+        progressBar.style.transform = `scaleX(${progress})`;
+        ticking = false;
+      });
+      ticking = true;
+    }
   }, { passive: true });
 }
 
@@ -315,10 +339,13 @@ function initAnimeAnimations() {
           translateY: [30, 0],
           opacity: [0, 1],
           duration: 750,
-          easing: 'easeOutCubic'
+          easing: 'easeOutCubic',
+          complete: () => {
+            entry.target.style.transform = '';
+          }
         });
 
-        const childCards = entry.target.querySelectorAll('.neo-glass-card, .project-card-neo, .cert-card-neo, .status-card-neo, .timeline-card-neo');
+        const childCards = entry.target.querySelectorAll('.neo-glass-card, .project-card-neo, .cert-card-neo, .status-card-neo, .timeline-card-neo, .skill-card-neo');
         if (childCards.length > 0) {
           anime({
             targets: childCards,
@@ -418,10 +445,27 @@ function initAnimeAnimations() {
 function initSpotlightShimmer() {
   const cards = document.querySelectorAll('.neo-glass-card, .project-card-neo, .cert-card-neo, .status-card-neo');
   cards.forEach(card => {
+    let rect = null;
+    let ticking = false;
+
+    card.addEventListener('mouseenter', () => {
+      rect = card.getBoundingClientRect();
+    }, { passive: true });
+
     card.addEventListener('mousemove', (e) => {
-      const rect = card.getBoundingClientRect();
-      card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
-      card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+      if (!rect) rect = card.getBoundingClientRect();
+      if (!ticking) {
+        requestAnimationFrame(() => {
+          card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+          card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+          ticking = false;
+        });
+        ticking = true;
+      }
+    }, { passive: true });
+
+    card.addEventListener('mouseleave', () => {
+      rect = null;
     }, { passive: true });
   });
 }
@@ -457,42 +501,56 @@ function initClickBurst() {
 // 10. Interactive 3D Card Parallax Tilt on Hover
 // ==========================================
 function initCard3DTilt() {
-  if ('ontouchstart' in window) return; // Skip 3D tilt on touch screens for clean scrolling
+  if ('ontouchstart' in window) return;
 
   const cards = document.querySelectorAll('.neo-glass-card, .project-card-neo, .cert-card-neo, .status-card-neo');
   cards.forEach(card => {
+    let rect = null;
+    let ticking = false;
+
+    card.addEventListener('mouseenter', () => {
+      rect = card.getBoundingClientRect();
+    }, { passive: true });
+
     card.addEventListener('mousemove', (e) => {
-      const rect = card.getBoundingClientRect();
+      if (!rect) rect = card.getBoundingClientRect();
       const x = e.clientX - rect.left - rect.width / 2;
       const y = e.clientY - rect.top - rect.height / 2;
 
-      const rotateX = (-y / (rect.height / 2)) * 6; // Deg tilt
-      const rotateY = (x / (rect.width / 2)) * 6;
+      const rotateX = (-y / (rect.height / 2)) * 7;
+      const rotateY = (x / (rect.width / 2)) * 7;
 
-      if (typeof anime !== 'undefined') {
-        anime({
-          targets: card,
-          rotateX: rotateX,
-          rotateY: rotateY,
-          scale: 1.018,
-          duration: 250,
-          easing: 'easeOutQuad'
+      if (!ticking) {
+        requestAnimationFrame(() => {
+          if (typeof anime !== 'undefined') {
+            anime({
+              targets: card,
+              rotateX: rotateX,
+              rotateY: rotateY,
+              scale: 1.025,
+              duration: 200,
+              easing: 'easeOutCubic'
+            });
+          }
+          ticking = false;
         });
+        ticking = true;
       }
-    });
+    }, { passive: true });
 
     card.addEventListener('mouseleave', () => {
+      rect = null;
       if (typeof anime !== 'undefined') {
         anime({
           targets: card,
           rotateX: 0,
           rotateY: 0,
           scale: 1,
-          duration: 600,
-          easing: 'easeOutElastic(1, .5)'
+          duration: 400,
+          easing: 'easeOutCubic'
         });
       }
-    });
+    }, { passive: true });
   });
 }
 
@@ -504,33 +562,47 @@ function initMagneticButtons() {
 
   const magneticElements = document.querySelectorAll('.btn-neo, .social-btn-neo, .logo, .mobile-menu-btn');
   magneticElements.forEach(el => {
+    let rect = null;
+    let ticking = false;
+
+    el.addEventListener('mouseenter', () => {
+      rect = el.getBoundingClientRect();
+    }, { passive: true });
+
     el.addEventListener('mousemove', (e) => {
-      const rect = el.getBoundingClientRect();
+      if (!rect) rect = el.getBoundingClientRect();
       const x = e.clientX - rect.left - rect.width / 2;
       const y = e.clientY - rect.top - rect.height / 2;
 
-      if (typeof anime !== 'undefined') {
-        anime({
-          targets: el,
-          translateX: x * 0.28,
-          translateY: y * 0.28,
-          duration: 200,
-          easing: 'easeOutQuad'
+      if (!ticking) {
+        requestAnimationFrame(() => {
+          if (typeof anime !== 'undefined') {
+            anime({
+              targets: el,
+              translateX: x * 0.28,
+              translateY: y * 0.28,
+              duration: 180,
+              easing: 'easeOutQuad'
+            });
+          }
+          ticking = false;
         });
+        ticking = true;
       }
-    });
+    }, { passive: true });
 
     el.addEventListener('mouseleave', () => {
+      rect = null;
       if (typeof anime !== 'undefined') {
         anime({
           targets: el,
           translateX: 0,
           translateY: 0,
-          duration: 550,
+          duration: 450,
           easing: 'easeOutElastic(1, .4)'
         });
       }
-    });
+    }, { passive: true });
   });
 }
 
