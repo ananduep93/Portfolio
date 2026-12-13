@@ -1,637 +1,349 @@
 /**
- * Anandu EP Portfolio Logic - High Performance & Interactive Animations Module
+ * Anandu EP · Portfolio
+ * Libraries: GSAP + ScrollTrigger (animation), Lenis (smooth scroll), Lucide (icons)
  */
 
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const isFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+const hasGSAP = typeof window.gsap !== 'undefined';
+
+document.documentElement.classList.add('js');
+if (!hasGSAP) document.documentElement.classList.remove('js'); // show content if CDN fails
+
 document.addEventListener('DOMContentLoaded', () => {
-  initThemeToggle();
-  initParticles();
-  initTypewriter();
-  initScrollReveal();
-  initNavigation();
+  if (window.lucide) lucide.createIcons();
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  const lenis = initSmoothScroll();
+  initTheme();
+  initNav(lenis);
+  initFilters();
+  initCertModal(lenis);
   initContactForm();
-  initCertModals();
-  initAnimeAnimations();
-  initSpotlightShimmer();
-  initClickBurst();
-  initCard3DTilt();
-  initMagneticButtons();
-  initButtonMicroBounce();
+  if (isFinePointer && !prefersReducedMotion) {
+    initCursor();
+    initMagnetic();
+  }
+
+  if (hasGSAP) {
+    gsap.registerPlugin(ScrollTrigger);
+    runIntro().then(() => initScrollAnimations());
+  } else {
+    document.querySelector('.loader')?.remove();
+  }
 });
 
-// ==========================================
-// 0. Light / Dark Mode Theme Toggle
-// ==========================================
-function initThemeToggle() {
-  const toggleBtn = document.getElementById('theme-toggle');
-  const savedTheme = localStorage.getItem('portfolio-theme') || 'dark';
+/* ---------- Smooth scroll (Lenis) ---------- */
+function initSmoothScroll() {
+  if (prefersReducedMotion || typeof window.Lenis === 'undefined') return null;
+  const lenis = new Lenis({ duration: 1.15, easing: (t) => 1 - Math.pow(1 - t, 4) });
 
-  if (savedTheme === 'light') {
-    document.documentElement.setAttribute('data-theme', 'light');
+  if (hasGSAP) {
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add((time) => lenis.raf(time * 1000));
+    gsap.ticker.lagSmoothing(0);
   } else {
-    document.documentElement.removeAttribute('data-theme');
+    const raf = (t) => { lenis.raf(t); requestAnimationFrame(raf); };
+    requestAnimationFrame(raf);
   }
 
-  if (toggleBtn) {
-    toggleBtn.addEventListener('click', () => {
-      const currentTheme = document.documentElement.getAttribute('data-theme');
-      if (currentTheme === 'light') {
-        document.documentElement.removeAttribute('data-theme');
-        localStorage.setItem('portfolio-theme', 'dark');
-      } else {
-        document.documentElement.setAttribute('data-theme', 'light');
-        localStorage.setItem('portfolio-theme', 'light');
-      }
+  // Anchor links go through Lenis
+  document.querySelectorAll('a[href^="#"]').forEach((a) => {
+    a.addEventListener('click', (e) => {
+      const id = a.getAttribute('href');
+      const target = id === '#top' ? 0 : document.querySelector(id);
+      if (target === null) return;
+      e.preventDefault();
+      lenis.scrollTo(target, { offset: -70 });
     });
-  }
+  });
+  return lenis;
 }
 
-// ==========================================
-// 1. Ambient 2D Floating Particles Background
-// ==========================================
-function initParticles() {
-  const canvas = document.getElementById('particles-canvas');
-  if (!canvas) return;
-  const ctx = canvas.getContext('2d');
+/* ---------- Theme ---------- */
+function initTheme() {
+  const btn = document.getElementById('theme-toggle');
+  btn.addEventListener('click', () => {
+    const light = document.documentElement.getAttribute('data-theme') === 'light';
+    if (light) document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', 'light');
+    localStorage.setItem('portfolio-theme', light ? 'dark' : 'light');
+  });
+}
 
-  let particlesArray = [];
-  const isTouchDevice = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0);
-  const particleCount = isTouchDevice ? 20 : 40; // High performance on mobile
-  const connectionDistance = 110;
+/* ---------- Nav: hide on scroll down, mobile menu, active link ---------- */
+function initNav(lenis) {
+  const nav = document.querySelector('.nav');
+  const menuBtn = document.getElementById('menu-btn');
+  const links = document.querySelectorAll('.nav-links a');
+  let lastY = window.scrollY;
 
-  function resizeCanvas() {
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
+  window.addEventListener('scroll', () => {
+    const y = window.scrollY;
+    nav.classList.toggle('is-scrolled', y > 40);
+    if (!nav.classList.contains('menu-open')) nav.classList.toggle('is-hidden', y > lastY && y > 300);
+    lastY = y;
+  }, { passive: true });
+
+  const setMenu = (open) => {
+    nav.classList.toggle('menu-open', open);
+    nav.classList.remove('is-hidden');
+    menuBtn.setAttribute('aria-expanded', String(open));
+    menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    menuBtn.innerHTML = `<i data-lucide="${open ? 'x' : 'menu'}"></i>`;
+    if (window.lucide) lucide.createIcons();
+    if (lenis) open ? lenis.stop() : lenis.start();
+    document.body.style.overflow = open ? 'hidden' : '';
+  };
+  menuBtn.addEventListener('click', () => setMenu(!nav.classList.contains('menu-open')));
+  links.forEach((l) => l.addEventListener('click', () => setMenu(false)));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && nav.classList.contains('menu-open')) setMenu(false); });
+
+  // Active section highlight
+  const sections = [...links].map((l) => document.querySelector(l.getAttribute('href'))).filter(Boolean);
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      links.forEach((l) => l.classList.toggle('active', l.getAttribute('href') === `#${entry.target.id}`));
+    });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  sections.forEach((s) => io.observe(s));
+}
+
+/* ---------- Intro / preloader ---------- */
+function runIntro() {
+  const loader = document.querySelector('.loader');
+  if (!loader || prefersReducedMotion) {
+    loader?.remove();
+    return Promise.resolve();
   }
-  resizeCanvas();
+  document.body.classList.add('is-loading');
 
-  let resizeTimeout;
-  window.addEventListener('resize', () => {
-    clearTimeout(resizeTimeout);
-    resizeTimeout = setTimeout(resizeCanvas, 200);
+  return new Promise((resolve) => {
+    const tl = gsap.timeline({
+      defaults: { ease: 'expo.out' },
+      onComplete: () => { loader.remove(); document.body.classList.remove('is-loading'); resolve(); },
+    });
+    tl.to('.loader-word span', { y: 0, duration: 0.9, stagger: 0.05 })
+      .to('.loader-bar i', { scaleX: 1, duration: 0.8, ease: 'power2.inOut' }, '-=0.5')
+      .to('.loader-word span', { y: '-110%', duration: 0.6, stagger: 0.03, ease: 'expo.in' })
+      .to(loader, { yPercent: -100, duration: 0.9, ease: 'expo.inOut' }, '-=0.2')
+      .from('.hero-title .word', { yPercent: 110, duration: 1.2, stagger: 0.09 }, '-=0.45')
+      .from('.hero-eyebrow', { opacity: 0, y: -16, duration: 0.8 }, '<0.2')
+      .from('.nav', { opacity: 0, duration: 0.8, clearProps: 'opacity' }, '<')
+      .from('.hero-portrait-frame', { clipPath: 'inset(100% 0% 0% 0%)', duration: 1.4, ease: 'expo.inOut' }, '<-0.3')
+      .from('.hero-portrait-frame img', { scale: 1.3, duration: 1.6 }, '<')
+      .from('.hero-portrait-tag', { opacity: 0, x: -20, duration: 0.8 }, '-=0.6')
+      .from('.hero-bottom > *', { opacity: 0, y: 30, duration: 0.9, stagger: 0.08 }, '<0.1')
+      .from('.marquee', { opacity: 0, duration: 1 }, '<0.2');
+  });
+}
+
+/* ---------- Scroll animations ---------- */
+function initScrollAnimations() {
+  if (prefersReducedMotion) {
+    gsap.set('.reveal', { opacity: 1, y: 0 });
+    countUp(true);
+    return;
+  }
+
+  // Generic fade-up
+  ScrollTrigger.batch('.reveal', {
+    start: 'top 88%',
+    once: true,
+    onEnter: (els) => gsap.to(els, { opacity: 1, y: 0, duration: 1, ease: 'expo.out', stagger: 0.08, overwrite: true }),
   });
 
-  class Particle {
-    constructor() {
-      this.x = Math.random() * canvas.width;
-      this.y = Math.random() * canvas.height;
-      this.size = Math.random() * 2 + 1;
-      this.speedX = (Math.random() - 0.5) * 0.4;
-      this.speedY = (Math.random() - 0.5) * 0.4;
-      this.color = Math.random() > 0.5 ? 'rgba(0, 242, 254, ' : 'rgba(168, 85, 247, ';
-      this.opacity = Math.random() * 0.4 + 0.2;
-    }
-
-    update() {
-      this.x += this.speedX;
-      this.y += this.speedY;
-
-      if (this.x < 0 || this.x > canvas.width) this.speedX *= -1;
-      if (this.y < 0 || this.y > canvas.height) this.speedY *= -1;
-    }
-
-    draw() {
-      ctx.fillStyle = `${this.color}${this.opacity})`;
-      ctx.beginPath();
-      ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-      ctx.fill();
-    }
-  }
-
-  function createParticles() {
-    particlesArray = [];
-    for (let i = 0; i < particleCount; i++) {
-      particlesArray.push(new Particle());
-    }
-  }
-  createParticles();
-
-  const connectionDistanceSq = connectionDistance * connectionDistance;
-
-  function animate() {
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-    for (let i = 0; i < particlesArray.length; i++) {
-      particlesArray[i].update();
-      particlesArray[i].draw();
-
-      for (let j = i + 1; j < particlesArray.length; j++) {
-        let dx = particlesArray[i].x - particlesArray[j].x;
-        let dy = particlesArray[i].y - particlesArray[j].y;
-        let distSq = dx * dx + dy * dy;
-
-        if (distSq < connectionDistanceSq) {
-          let dist = Math.sqrt(distSq);
-          let alpha = (1 - (dist / connectionDistance)) * 0.15;
-          ctx.strokeStyle = `rgba(0, 242, 254, ${alpha})`;
-          ctx.lineWidth = 0.8;
-          ctx.beginPath();
-          ctx.moveTo(particlesArray[i].x, particlesArray[i].y);
-          ctx.lineTo(particlesArray[j].x, particlesArray[j].y);
-          ctx.stroke();
-        }
-      }
-    }
-    requestAnimationFrame(animate);
-  }
-  animate();
-}
-
-// ==========================================
-// 2. Typing Animation Effect for Hero Section
-// ==========================================
-function initTypewriter() {
-  const element = document.querySelector('.typing-text') || document.getElementById('typing-text');
-  if (!element) return;
-
-  const words = [
-    "Flutter & Mobile App Developer",
-    "Python & Backend Developer",
-    "Full-Stack Web Developer",
-    "Cybersecurity & AI Enthusiast"
-  ];
-  let wordIndex = 0;
-  let charIndex = 0;
-  let isDeleting = false;
-  let typeSpeed = 90;
-
-  function type() {
-    const currentWord = words[wordIndex];
-    if (isDeleting) {
-      element.textContent = currentWord.substring(0, charIndex - 1);
-      charIndex--;
-      typeSpeed = 40;
-    } else {
-      element.textContent = currentWord.substring(0, charIndex + 1);
-      charIndex++;
-      typeSpeed = 90;
-    }
-
-    if (!isDeleting && charIndex === currentWord.length) {
-      isDeleting = true;
-      typeSpeed = 2000;
-    } else if (isDeleting && charIndex === 0) {
-      isDeleting = false;
-      wordIndex = (wordIndex + 1) % words.length;
-      typeSpeed = 400;
-    }
-
-    setTimeout(type, typeSpeed);
-  }
-
-  type();
-}
-
-// ==========================================
-// 3. Top Scroll Reading Progress Bar
-// ==========================================
-function initScrollReveal() {
-  const progressBar = document.getElementById('scroll-progress-bar');
-  let ticking = false;
-  let maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-
-  window.addEventListener('resize', () => {
-    maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-  }, { passive: true });
-
-  let isScrollingTimer = null;
-  window.addEventListener('scroll', () => {
-    if (!document.body.classList.contains('is-scrolling')) {
-      document.body.classList.add('is-scrolling');
-    }
-    clearTimeout(isScrollingTimer);
-    isScrollingTimer = setTimeout(() => {
-      document.body.classList.remove('is-scrolling');
-    }, 120);
-
-    if (progressBar && !ticking) {
-      requestAnimationFrame(() => {
-        const progress = maxScroll > 0 ? window.scrollY / maxScroll : 0;
-        progressBar.style.transform = `scaleX(${progress})`;
-        ticking = false;
-      });
-      ticking = true;
-    }
-  }, { passive: true });
-}
-
-// ==========================================
-// 4. Mobile Hamburger Navigation Toggle & Smooth Link Click
-// ==========================================
-function initNavigation() {
-  const toggle = document.querySelector('.mobile-menu-btn') || document.querySelector('.mobile-toggle-neo');
-  const navLinks = document.querySelector('.nav-links') || document.querySelector('#nav-links-list') || document.querySelector('.nav-links-neo');
-  const links = document.querySelectorAll('.nav-link');
-
-  if (toggle && navLinks) {
-    toggle.addEventListener('click', () => {
-      navLinks.classList.toggle('active');
-      toggle.classList.toggle('active');
+  // Big section titles: slide up from a mask
+  document.querySelectorAll('.reveal-text').forEach((el) => {
+    const html = el.innerHTML.split(/<br\s*\/?>/i);
+    el.innerHTML = html.map((part) => `<span class="split-line"><span>${part}</span></span>`).join('');
+    gsap.from(el.querySelectorAll('.split-line > span'), {
+      yPercent: 110, duration: 1.1, ease: 'expo.out', stagger: 0.1,
+      scrollTrigger: { trigger: el, start: 'top 88%', once: true },
     });
+  });
 
-    links.forEach(link => {
-      link.addEventListener('click', () => {
-        navLinks.classList.remove('active');
-        toggle.classList.remove('active');
-      });
+  // About paragraph: words light up as you scroll
+  document.querySelectorAll('.reveal-words').forEach((el) => {
+    el.innerHTML = el.textContent.trim().split(/\s+/).map((w) => `<span class="w">${w}</span>`).join(' ');
+    gsap.to(el.querySelectorAll('.w'), {
+      opacity: 1, stagger: 0.05, ease: 'none',
+      scrollTrigger: { trigger: el, start: 'top 80%', end: 'bottom 45%', scrub: true },
+    });
+  });
+
+  // Parallax on project screenshots
+  document.querySelectorAll('.work-media img').forEach((img) => {
+    gsap.fromTo(img, { yPercent: -4 }, {
+      yPercent: 4, ease: 'none',
+      scrollTrigger: { trigger: img.closest('.work-card'), start: 'top bottom', end: 'bottom top', scrub: true },
+    });
+  });
+
+  // Hero title drifts and fades as you leave
+  gsap.to('.hero-title', {
+    yPercent: -18, opacity: 0.25, ease: 'none',
+    scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true },
+  });
+
+  // Portrait drifts slower than the page
+  gsap.to('.hero-portrait', {
+    yPercent: 12, ease: 'none',
+    scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true },
+  });
+
+  // Marquee speeds up / reverses with scroll direction
+  const track = document.querySelector('.marquee-track');
+  if (track) {
+    ScrollTrigger.create({
+      onUpdate: (self) => {
+        const v = gsap.utils.clamp(-6, 6, self.getVelocity() / 300);
+        gsap.to(track, { skewX: -v, duration: 0.4, overwrite: true, onComplete: () => gsap.to(track, { skewX: 0, duration: 0.6 }) });
+      },
     });
   }
+
+  countUp(false);
 }
 
-// ==========================================
-// 5. Contact Form Security & Confetti Burst
-// ==========================================
+function countUp(instant) {
+  document.querySelectorAll('.stat-num').forEach((el) => {
+    const end = +el.dataset.count;
+    if (instant) { el.textContent = end; return; }
+    const obj = { v: 0 };
+    gsap.to(obj, {
+      v: end, duration: 1.8, ease: 'power3.out',
+      scrollTrigger: { trigger: el, start: 'top 90%', once: true },
+      onUpdate: () => { el.textContent = Math.round(obj.v); },
+    });
+  });
+}
+
+/* ---------- Archive filters ---------- */
+function initFilters() {
+  const buttons = document.querySelectorAll('.filter');
+  const rows = document.querySelectorAll('.archive-list .row');
+
+  buttons.forEach((btn) => btn.addEventListener('click', () => {
+    const f = btn.dataset.filter;
+    buttons.forEach((b) => {
+      b.classList.toggle('active', b === btn);
+      b.setAttribute('aria-selected', String(b === btn));
+    });
+    const shown = [];
+    rows.forEach((row) => {
+      const match = f === 'all' || row.dataset.cat === f;
+      row.classList.toggle('is-hidden', !match);
+      if (match) shown.push(row);
+    });
+    if (hasGSAP && !prefersReducedMotion) {
+      gsap.fromTo(shown, { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.5, stagger: 0.04, ease: 'power3.out' });
+    }
+    if (hasGSAP) ScrollTrigger.refresh();
+  }));
+}
+
+/* ---------- Certificate modal ---------- */
+function initCertModal(lenis) {
+  const modal = document.getElementById('cert-modal');
+  const img = document.getElementById('cert-modal-img');
+  const title = document.getElementById('cert-modal-title');
+  const org = document.getElementById('cert-modal-org');
+  let lastFocus = null;
+
+  const open = (btn) => {
+    lastFocus = btn;
+    img.src = btn.dataset.img;
+    img.alt = `${btn.dataset.title} certificate`;
+    title.textContent = btn.dataset.title;
+    org.textContent = btn.dataset.org;
+    modal.hidden = false;
+    lenis?.stop();
+    if (hasGSAP && !prefersReducedMotion) {
+      gsap.fromTo('.modal-backdrop', { opacity: 0 }, { opacity: 1, duration: 0.3 });
+      gsap.fromTo('.modal-panel', { opacity: 0, y: 40, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.6, ease: 'expo.out' });
+    }
+    modal.querySelector('.modal-close').focus();
+  };
+  const close = () => {
+    modal.hidden = true;
+    img.src = '';
+    lenis?.start();
+    lastFocus?.focus();
+  };
+
+  document.querySelectorAll('.cert').forEach((btn) => btn.addEventListener('click', () => open(btn)));
+  modal.querySelectorAll('[data-close]').forEach((el) => el.addEventListener('click', close));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !modal.hidden) close(); });
+}
+
+/* ---------- Contact form → opens the visitor's email app ---------- */
 function initContactForm() {
   const form = document.getElementById('contact-form');
-  const modal = document.getElementById('contact-modal');
-  const closeBtn = document.getElementById('modal-close-btn');
-
+  const note = document.getElementById('form-note');
   if (!form) return;
 
   form.addEventListener('submit', (e) => {
     e.preventDefault();
-
-    // Trigger Confetti Burst
-    if (typeof confetti === 'function') {
-      confetti({
-        particleCount: 85,
-        spread: 70,
-        origin: { y: 0.7 },
-        colors: ['#00f2fe', '#3b82f6', '#a855f7', '#38bdf8']
-      });
-    }
-
-    if (modal) modal.classList.add('active');
-    form.reset();
-  });
-
-  if (closeBtn && modal) {
-    closeBtn.addEventListener('click', () => {
-      modal.classList.remove('active');
+    let ok = true;
+    form.querySelectorAll('input, textarea').forEach((field) => {
+      const valid = field.value.trim() !== '' && field.checkValidity();
+      field.closest('.field').classList.toggle('invalid', !valid);
+      if (!valid) ok = false;
     });
-  }
-}
+    if (!ok) { note.textContent = 'Please fill in every field with a valid email.'; return; }
 
-// ==========================================
-// 6. Certificate Modal Viewer & Global Trigger
-// ==========================================
-window.openCertModal = function(imgSrc, certTitle, certIssue) {
-  const modal = document.getElementById('cert-modal');
-  const certImg = document.getElementById('cert-modal-img');
-  const title = document.getElementById('cert-modal-title');
-  const issue = document.getElementById('cert-modal-issue');
-
-  if (certImg) certImg.src = imgSrc || 'profile.png';
-  if (title && certTitle) title.textContent = certTitle;
-  if (issue && certIssue) issue.textContent = certIssue;
-  if (modal) modal.classList.add('active');
-
-  if (typeof anime !== 'undefined' && modal) {
-    anime({
-      targets: modal.querySelector('.modal-content'),
-      scale: [0.85, 1],
-      opacity: [0, 1],
-      duration: 350,
-      easing: 'easeOutCubic'
-    });
-  }
-};
-
-function initCertModals() {
-  const modal = document.getElementById('cert-modal');
-  const closeBtn = document.getElementById('cert-modal-close');
-  const overlay = document.getElementById('cert-modal-overlay');
-
-  if (!modal) return;
-
-  function closeCertModal() {
-    modal.classList.remove('active');
-  }
-
-  if (closeBtn) closeBtn.addEventListener('click', closeCertModal);
-  if (overlay) overlay.addEventListener('click', closeCertModal);
-}
-
-// ==========================================
-// 7. Portfolio Scrolling & Staggered Animations
-// ==========================================
-function initAnimeAnimations() {
-  if (typeof anime === 'undefined') return;
-
-  // Floating Hero Badge
-  const heroBadge = document.querySelector('.hero-neo-badge');
-  if (heroBadge) {
-    anime({
-      targets: heroBadge,
-      translateY: [-3, 3],
-      duration: 2200,
-      direction: 'alternate',
-      loop: true,
-      easing: 'easeInOutSine'
-    });
-  }
-
-  // Smooth Staggered Scroll Reveals
-  const revealElements = document.querySelectorAll('.reveal');
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        anime({
-          targets: entry.target,
-          translateY: [30, 0],
-          opacity: [0, 1],
-          duration: 750,
-          easing: 'easeOutCubic',
-          complete: () => {
-            entry.target.style.transform = '';
-          }
-        });
-
-        const childCards = entry.target.querySelectorAll('.neo-glass-card, .project-card-neo, .cert-card-neo, .status-card-neo, .timeline-card-neo, .skill-card-neo');
-        if (childCards.length > 0) {
-          anime({
-            targets: childCards,
-            translateY: [25, 0],
-            opacity: [0, 1],
-            delay: anime.stagger(100),
-            duration: 700,
-            easing: 'easeOutQuad',
-            complete: () => {
-              childCards.forEach(c => {
-                c.style.transform = '';
-              });
-            }
-          });
-        }
-
-        observer.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.12 });
-
-  revealElements.forEach(el => observer.observe(el));
-
-  // Skill Bar Fills
-  const skillCards = document.querySelectorAll('.skill-card-neo');
-  const skillObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        const bar = entry.target.querySelector('.skill-progress-bar-neo');
-        const percentText = entry.target.querySelector('.skill-percent');
-
-        if (bar) {
-          const targetPercent = parseInt(bar.getAttribute('data-percent'), 10) || 0;
-          anime({
-            targets: bar,
-            width: [0, `${targetPercent}%`],
-            duration: 1400,
-            easing: 'easeOutQuart'
-          });
-
-          if (percentText) {
-            const counterObj = { val: 0 };
-            anime({
-              targets: counterObj,
-              val: targetPercent,
-              round: 1,
-              duration: 1400,
-              easing: 'easeOutExpo',
-              update: () => {
-                percentText.textContent = `${counterObj.val}%`;
-              }
-            });
-          }
-        }
-        skillObserver.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.2 });
-
-  skillCards.forEach(card => skillObserver.observe(card));
-
-  // Metric Roll-Up Counter
-  const metricCards = document.querySelectorAll('.status-card-neo, .metric-card-neo');
-  const metricObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        const numEl = entry.target.querySelector('.status-value, .metric-num-neo');
-        if (numEl) {
-          const rawText = numEl.textContent.trim();
-          const targetNum = parseInt(rawText.replace(/\D/g, ''), 10);
-          if (!isNaN(targetNum) && targetNum > 0) {
-            const suffix = rawText.replace(/[0-9]/g, '');
-            const counterObj = { val: 0 };
-            anime({
-              targets: counterObj,
-              val: targetNum,
-              round: 1,
-              duration: 1600,
-              easing: 'easeOutExpo',
-              update: () => {
-                numEl.textContent = `${counterObj.val}${suffix}`;
-              }
-            });
-          }
-        }
-        metricObserver.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.3 });
-
-  metricCards.forEach(card => metricObserver.observe(card));
-}
-
-// ==========================================
-// 8. Card Spotlight Glow Shimmer
-// ==========================================
-function initSpotlightShimmer() {
-  const cards = document.querySelectorAll('.neo-glass-card, .project-card-neo, .cert-card-neo, .status-card-neo');
-  cards.forEach(card => {
-    let rect = null;
-    let ticking = false;
-
-    card.addEventListener('mouseenter', () => {
-      rect = card.getBoundingClientRect();
-    }, { passive: true });
-
-    card.addEventListener('mousemove', (e) => {
-      if (!rect) rect = card.getBoundingClientRect();
-      if (!ticking) {
-        requestAnimationFrame(() => {
-          card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
-          card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
-          ticking = false;
-        });
-        ticking = true;
-      }
-    }, { passive: true });
-
-    card.addEventListener('mouseleave', () => {
-      rect = null;
-    }, { passive: true });
+    const name = form.name.value.trim();
+    const email = form.email.value.trim();
+    const message = form.message.value.trim();
+    const subject = encodeURIComponent(`Portfolio enquiry from ${name}`);
+    const body = encodeURIComponent(`${message}\n\n— ${name} (${email})`);
+    window.location.href = `mailto:ananduep93@gmail.com?subject=${subject}&body=${body}`;
+    note.textContent = 'Opening your email app… if nothing happens, email ananduep93@gmail.com directly.';
   });
 }
 
-// ==========================================
-// 9. Interactive Click Ripple Burst Animation
-// ==========================================
-function initClickBurst() {
-  window.addEventListener('click', (e) => {
-    const clickRipple = document.createElement('div');
-    clickRipple.className = 'click-ripple-effect';
-    clickRipple.style.left = `${e.clientX}px`;
-    clickRipple.style.top = `${e.clientY}px`;
-    document.body.appendChild(clickRipple);
+/* ---------- Custom cursor ---------- */
+function initCursor() {
+  const cursor = document.querySelector('.cursor');
+  const label = cursor.querySelector('.cursor-label');
+  if (!hasGSAP) { cursor.remove(); return; }
 
-    if (typeof anime !== 'undefined') {
-      anime({
-        targets: clickRipple,
-        width: [0, 80],
-        height: [0, 80],
-        opacity: [0.8, 0],
-        duration: 650,
-        easing: 'easeOutExpo',
-        complete: () => clickRipple.remove()
-      });
-    } else {
-      setTimeout(() => clickRipple.remove(), 650);
-    }
+  const xTo = gsap.quickTo(cursor, 'x', { duration: 0.35, ease: 'power3' });
+  const yTo = gsap.quickTo(cursor, 'y', { duration: 0.35, ease: 'power3' });
+  window.addEventListener('mousemove', (e) => {
+    cursor.style.opacity = 1;
+    xTo(e.clientX); yTo(e.clientY);
+  });
+  document.addEventListener('mouseleave', () => { cursor.style.opacity = 0; });
+
+  document.querySelectorAll('[data-cursor]').forEach((el) => {
+    el.addEventListener('mouseenter', () => { label.textContent = el.dataset.cursor; cursor.classList.add('is-big'); });
+    el.addEventListener('mouseleave', () => cursor.classList.remove('is-big'));
+  });
+  document.querySelectorAll('a:not(.work-link), button').forEach((el) => {
+    if (el.closest('[data-cursor]') && !el.closest('.work-links')) return;
+    el.addEventListener('mouseenter', () => cursor.classList.add('is-link'));
+    el.addEventListener('mouseleave', () => cursor.classList.remove('is-link'));
+  });
+  document.querySelectorAll('.work-links a').forEach((el) => {
+    el.addEventListener('mouseenter', () => cursor.classList.remove('is-big'));
+    el.addEventListener('mouseleave', () => cursor.classList.add('is-big'));
   });
 }
 
-// ==========================================
-// 10. Interactive 3D Card Parallax Tilt on Hover
-// ==========================================
-function initCard3DTilt() {
-  if ('ontouchstart' in window) return;
-
-  const cards = document.querySelectorAll('.neo-glass-card, .project-card-neo, .cert-card-neo, .status-card-neo');
-  cards.forEach(card => {
-    let rect = null;
-    let ticking = false;
-
-    card.addEventListener('mouseenter', () => {
-      rect = card.getBoundingClientRect();
-    }, { passive: true });
-
-    card.addEventListener('mousemove', (e) => {
-      if (!rect) rect = card.getBoundingClientRect();
-      const x = e.clientX - rect.left - rect.width / 2;
-      const y = e.clientY - rect.top - rect.height / 2;
-
-      const rotateX = (-y / (rect.height / 2)) * 7;
-      const rotateY = (x / (rect.width / 2)) * 7;
-
-      if (!ticking) {
-        requestAnimationFrame(() => {
-          if (typeof anime !== 'undefined') {
-            anime({
-              targets: card,
-              rotateX: rotateX,
-              rotateY: rotateY,
-              scale: 1.025,
-              duration: 200,
-              easing: 'easeOutCubic'
-            });
-          }
-          ticking = false;
-        });
-        ticking = true;
-      }
-    }, { passive: true });
-
-    card.addEventListener('mouseleave', () => {
-      rect = null;
-      if (typeof anime !== 'undefined') {
-        anime({
-          targets: card,
-          rotateX: 0,
-          rotateY: 0,
-          scale: 1,
-          duration: 400,
-          easing: 'easeOutCubic'
-        });
-      }
-    }, { passive: true });
-  });
-}
-
-// ==========================================
-// 11. Interactive Magnetic Button Proximity Pull
-// ==========================================
-function initMagneticButtons() {
-  if ('ontouchstart' in window) return;
-
-  const magneticElements = document.querySelectorAll('.btn-neo, .social-btn-neo, .logo, .mobile-menu-btn');
-  magneticElements.forEach(el => {
-    let rect = null;
-    let ticking = false;
-
-    el.addEventListener('mouseenter', () => {
-      rect = el.getBoundingClientRect();
-    }, { passive: true });
-
+/* ---------- Magnetic buttons ---------- */
+function initMagnetic() {
+  if (!hasGSAP) return;
+  document.querySelectorAll('.magnetic').forEach((el) => {
+    const xTo = gsap.quickTo(el, 'x', { duration: 0.6, ease: 'elastic.out(1, 0.4)' });
+    const yTo = gsap.quickTo(el, 'y', { duration: 0.6, ease: 'elastic.out(1, 0.4)' });
     el.addEventListener('mousemove', (e) => {
-      if (!rect) rect = el.getBoundingClientRect();
-      const x = e.clientX - rect.left - rect.width / 2;
-      const y = e.clientY - rect.top - rect.height / 2;
-
-      if (!ticking) {
-        requestAnimationFrame(() => {
-          if (typeof anime !== 'undefined') {
-            anime({
-              targets: el,
-              translateX: x * 0.28,
-              translateY: y * 0.28,
-              duration: 180,
-              easing: 'easeOutQuad'
-            });
-          }
-          ticking = false;
-        });
-        ticking = true;
-      }
-    }, { passive: true });
-
-    el.addEventListener('mouseleave', () => {
-      rect = null;
-      if (typeof anime !== 'undefined') {
-        anime({
-          targets: el,
-          translateX: 0,
-          translateY: 0,
-          duration: 450,
-          easing: 'easeOutElastic(1, .4)'
-        });
-      }
-    }, { passive: true });
-  });
-}
-
-// ==========================================
-// 12. Button Micro-Bounce on Click / Tap
-// ==========================================
-function initButtonMicroBounce() {
-  const buttons = document.querySelectorAll('.btn-neo, .social-btn-neo, .nav-link, .mobile-menu-btn, .project-card-neo');
-  buttons.forEach(btn => {
-    btn.addEventListener('mousedown', () => {
-      if (typeof anime !== 'undefined') {
-        anime({
-          targets: btn,
-          scale: 0.94,
-          duration: 120,
-          easing: 'easeOutQuad'
-        });
-      }
+      const r = el.getBoundingClientRect();
+      xTo((e.clientX - (r.left + r.width / 2)) * 0.3);
+      yTo((e.clientY - (r.top + r.height / 2)) * 0.4);
     });
-
-    btn.addEventListener('mouseup', () => {
-      if (typeof anime !== 'undefined') {
-        anime({
-          targets: btn,
-          scale: 1,
-          duration: 350,
-          easing: 'easeOutElastic(1, .5)'
-        });
-      }
-    });
+    el.addEventListener('mouseleave', () => { xTo(0); yTo(0); });
   });
 }

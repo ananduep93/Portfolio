@@ -3,548 +3,481 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta http-equiv="X-UA-Compatible" content="ie=edge">
-  
-  <!-- SEO Primary Tags -->
-  <title>Anandu EP | Personal Portfolio - AI & Data Science & Web Developer</title>
-  <meta name="description" content="Personal portfolio of Anandu EP, a second-year BCA student specializing in AI & Data Science at Don Bosco College Mampetta. Creator of InfinityKit and full-stack web developer.">
-  <meta name="keywords" content="Anandu EP, Anandu, portfolio, BCA, AI & Data Science, Web Developer, InfinityKit, Don Bosco Mampetta, Kerala developer">
+
+  <title>Anandu EP | AI, Web & Android Developer</title>
+  <meta name="description" content="Portfolio of Anandu EP, a BCA (AI & Data Science) student at Don Bosco College Mampetta building web apps, Android apps, games and AI tools. Creator of InfinityKit, ASTRA 2027, Treasure Rush and PhoneWheel.">
+  <meta name="keywords" content="Anandu EP, portfolio, BCA, AI & Data Science, Web Developer, Android Developer, Kotlin, InfinityKit, ASTRA 2027, Treasure Rush, PhoneWheel, Don Bosco Mampetta">
   <meta name="author" content="Anandu EP">
   <link rel="canonical" href="https://github.com/ananduep93">
 
-  <!-- Open Graph / Facebook Social Tags -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://github.com/ananduep93">
-  <meta property="og:title" content="Anandu EP | Personal Portfolio - AI & Data Science & Web Developer">
-  <meta property="og:description" content="Personal portfolio of Anandu EP, a second-year BCA student specializing in AI & Data Science at Don Bosco College Mampetta. Creator of InfinityKit.">
+  <meta property="og:title" content="Anandu EP | AI, Web & Android Developer">
+  <meta property="og:description" content="Web apps, Android apps, games and AI tools built by Anandu EP.">
   <meta property="og:image" content="infinitykit_mockup.png">
-
-  <!-- Twitter Card Tags -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:url" content="https://github.com/ananduep93">
-  <meta name="twitter:title" content="Anandu EP | Personal Portfolio - AI & Data Science & Web Developer">
-  <meta name="twitter:description" content="Personal portfolio of Anandu EP, a second-year BCA student specializing in AI & Data Science at Don Bosco College Mampetta. Creator of InfinityKit.">
+  <meta name="twitter:title" content="Anandu EP | AI, Web & Android Developer">
+  <meta name="twitter:description" content="Web apps, Android apps, games and AI tools built by Anandu EP.">
   <meta name="twitter:image" content="infinitykit_mockup.png">
 
-  <!-- Favicon support -->
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚡</text></svg>">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2224%22 fill=%22%23c6f432%22/><text x=%2250%22 y=%2270%22 font-size=%2260%22 text-anchor=%22middle%22 font-family=%22Arial%22 font-weight=%22900%22 fill=%22%230b0b0f%22>A</text></svg>">
 
-  <!-- Stylesheet -->
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+
+  <!-- Lenis smooth scroll styles -->
+  <link rel="stylesheet" href="https://unpkg.com/lenis@1.1.18/dist/lenis.css">
   <link rel="stylesheet" href="style.css">
 
-  <!-- JSON-LD Structured Data Schema -->
+  <!-- Apply saved theme before paint to avoid a flash -->
+  <script>
+    if (localStorage.getItem('portfolio-theme') === 'light') document.documentElement.setAttribute('data-theme', 'light');
+  </script>
+
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "Person",
     "name": "Anandu EP",
-    "jobTitle": "Student & Web Developer",
-    "alumniOf": {
-      "@type": "EducationalOrganization",
-      "name": "Don Bosco College, Mampetta"
-    },
-    "knowsAbout": ["HTML", "CSS", "JavaScript", "Python", "SQL", "AI & Data Science", "Web Development"],
+    "jobTitle": "Student & Software Developer",
+    "alumniOf": { "@type": "EducationalOrganization", "name": "Don Bosco College, Mampetta" },
+    "knowsAbout": ["JavaScript", "TypeScript", "Kotlin", "Jetpack Compose", "Flutter", "Python", "FastAPI", "SQL", "Firebase", "AI & Data Science"],
     "url": "https://github.com/ananduep93",
-    "sameAs": [
-      "https://github.com/ananduep93",
-      "https://www.linkedin.com/in/anandu-ep"
-    ]
+    "sameAs": ["https://github.com/ananduep93", "https://www.linkedin.com/in/anandu-ep"]
   }
   </script>
 </head>
 <body>
 
-  <!-- 0. Scroll Progress Bar -->
-  <div id="scroll-progress-bar"></div>
+  <!-- Preloader -->
+  <div class="loader" aria-hidden="true">
+    <div class="loader-word"><span>A</span><span>N</span><span>A</span><span>N</span><span>D</span><span>U</span></div>
+    <div class="loader-bar"><i></i></div>
+  </div>
 
-  <!-- 1. Lightweight 2D Ambient Particles Background -->
-  <canvas id="particles-canvas"></canvas>
+  <!-- Custom cursor (desktop only) -->
+  <div class="cursor" aria-hidden="true"><span class="cursor-label">View</span></div>
 
-  <!-- 3. Navigation Header (Floating Capsule) -->
-  <header>
-    <div class="nav-container">
-      <div class="nav-bar-neo">
-        <a href="#hero" class="logo" aria-label="Anandu EP logo">
-          <div class="logo-icon">A</div>
-          <span>Anandu <span>EP</span></span>
-        </a>
-        
-        <button class="mobile-menu-btn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="nav-links-list">
-          &#x2630;
-        </button>
+  <!-- Grain overlay -->
+  <div class="grain" aria-hidden="true"></div>
 
-        <nav class="nav-links" id="nav-links-list">
-          <a href="#hero" class="nav-link active">Home</a>
-          <a href="#about" class="nav-link">About</a>
-          <a href="#skills" class="nav-link">Skills</a>
-          <a href="#projects" class="nav-link">Projects</a>
-          <a href="#education" class="nav-link">Education</a>
-          <a href="#certifications" class="nav-link">Certifications</a>
-          <a href="#contact" class="nav-link">Contact</a>
-        </nav>
+  <!-- ========== NAV ========== -->
+  <header class="nav">
+    <a href="#top" class="nav-logo" aria-label="Anandu EP, back to top">
+      <span class="nav-logo-mark">A</span>
+      <span class="nav-logo-text">Anandu EP</span>
+    </a>
 
-        <button class="theme-toggle-btn" id="theme-toggle" aria-label="Toggle Theme">
-          <svg class="sun-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
-          <svg class="moon-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
-        </button>
-      </div>
+    <nav class="nav-links" id="nav-links" aria-label="Main">
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a href="#stack">Stack</a>
+      <a href="#certifications">Certs</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <div class="nav-actions">
+      <span class="nav-status"><i></i>Open to internships</span>
+      <button class="icon-btn" id="theme-toggle" aria-label="Toggle light and dark theme">
+        <i data-lucide="sun" class="sun"></i>
+        <i data-lucide="moon" class="moon"></i>
+      </button>
+      <button class="icon-btn menu-btn" id="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+        <i data-lucide="menu"></i>
+      </button>
     </div>
   </header>
 
-  <!-- Main Content Wrapper -->
-  <main>
-    
-    <!-- ==========================================
-         HERO SECTION (Redesigned SaaS Landing Grid)
-         ========================================== -->
-    <section id="hero">
-      <div class="container hero-grid">
-        <div class="hero-content reveal">
-          <h1 class="hero-title">
-            Designing the <br>
-            <span class="hero-name">Future of AI Apps</span>
-          </h1>
-          <div class="hero-subtitle">
-            I am a <span class="typing-text"></span>
+  <main id="top">
+
+    <!-- ========== HERO ========== -->
+    <section class="hero">
+      <div class="hero-glow" aria-hidden="true"></div>
+
+      <div class="container hero-inner">
+        <div class="hero-top">
+          <div class="hero-heading">
+            <p class="eyebrow hero-eyebrow"><span class="dot"></span> BCA · AI &amp; Data Science · Kerala, India</p>
+
+            <h1 class="hero-title">
+              <span class="line"><span class="word">I build</span></span>
+              <span class="line"><span class="word"><em>apps, games</em></span></span>
+              <span class="line"><span class="word">&amp; AI tools.</span></span>
+            </h1>
           </div>
-          
-          <div class="neo-glass-card hero-desc-card">
-            <p class="hero-desc" style="margin-bottom:0; font-size:1.02rem; line-height:1.75;">
-              Hi, I'm Anandu EP. I bridge computer programming with artificial intelligence models to design secure, privacy-first, and highly optimized web interfaces like InfinityKit.
-            </p>
-          </div>
-          
-          <div class="hero-actions">
-            <a href="#projects" class="btn-neo btn-neo-primary">
-              <span>Explore Projects</span>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-            </a>
-            <a href="#contact" class="btn-neo btn-neo-secondary">Get In Touch</a>
-            <div class="hero-socials">
-              <a href="https://github.com/ananduep93" target="_blank" rel="noopener noreferrer" class="social-btn-neo" aria-label="Anandu's GitHub Profile">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
-              </a>
-              <a href="https://www.linkedin.com/in/anandu-ep" target="_blank" rel="noopener noreferrer" class="social-btn-neo" aria-label="Anandu's LinkedIn Profile">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
-              </a>
+
+          <figure class="hero-portrait">
+            <div class="hero-portrait-frame">
+              <img src="assets/profile.webp" alt="Portrait of Anandu EP" width="848" height="1024" loading="eager" fetchpriority="high">
             </div>
-          </div>
+            <figcaption class="hero-portrait-tag"><span class="dot"></span> Anandu EP · Developer</figcaption>
+          </figure>
         </div>
 
-        <div class="hero-showcase reveal">
-          <div class="showcase-frame">
-            <div class="showcase-photo-container">
-              <img src="profile.png" alt="Portrait photo of Anandu EP" class="showcase-img" loading="eager">
-            </div>
-          </div>
-          
-          <div class="showcase-status-grid">
-            <div class="status-card-neo">
-              <div class="status-icon-neo" aria-hidden="true">🏫</div>
-              <div class="status-details-neo">
-                <span class="status-label">Education</span>
-                <span class="status-val">BCA @ DBC Mampetta</span>
-              </div>
-            </div>
-            
-            <div class="status-card-neo">
-              <div class="status-icon-neo" aria-hidden="true">🤖</div>
-              <div class="status-details-neo">
-                <span class="status-label">Specialization</span>
-                <span class="status-val">AI & Data Science</span>
-              </div>
-            </div>
-            
-            <div class="status-card-neo">
-              <div class="status-icon-neo" aria-hidden="true">🛠️</div>
-              <div class="status-details-neo">
-                <span class="status-label">Flagship Project</span>
-                <span class="status-val">InfinityKit Shipped</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==========================================
-         ABOUT ME SECTION
-         ========================================== -->
-    <section id="about">
-      <div class="container">
-        <div class="section-header reveal">
-          <span class="section-num">01. ABOUT ME</span>
-          <h2 class="section-title">My Journey</h2>
-        </div>
-        
-        <div class="neo-glass-card about-content-neo reveal">
-          <div class="about-text">
-            <p>
-              Hello! I'm <strong>Anandu EP</strong>, a technology builder pursuing my <strong>Bachelor of Computer Applications (BCA)</strong>, specializing in <strong>AI & Data Science</strong> at Don Bosco College Mampetta.
-            </p>
-            <p>
-              I build web products at the intersection of local-first utility tooling, AI integrations, and responsive serverless layouts. I am fascinated by cloud computing's capability to serve complex tasks locally on user viewports.
-            </p>
-            <p>
-              My engineering philosophy focuses on client-side efficiency, user data privacy, and premium visual execution. I aim to serve as a **Software Engineer** or an **AI Integration Architect** creating clean, high-performance software.
-            </p>
-          </div>
-          <div class="about-metrics-grid">
-            <div class="neo-glass-card metric-card-neo">
-              <span class="metric-num-neo">2nd</span>
-              <span class="metric-label-neo">Year BCA</span>
-            </div>
-            <div class="neo-glass-card metric-card-neo">
-              <span class="metric-num-neo">1</span>
-              <span class="metric-label-neo">Tools Built</span>
-            </div>
-            <div class="neo-glass-card metric-card-neo">
-              <span class="metric-num-neo">5+</span>
-              <span class="metric-label-neo">Tech Stack</span>
-            </div>
-            <div class="neo-glass-card metric-card-neo">
-              <span class="metric-num-neo">1</span>
-              <span class="metric-label-neo">Flagship App</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==========================================
-         SKILLS SECTION
-         ========================================== -->
-    <section id="skills">
-      <div class="container">
-        <div class="section-header reveal">
-          <span class="section-num">02. CAPABILITIES</span>
-          <h2 class="section-title">Skill Matrix</h2>
-        </div>
-
-        <div class="skills-grid-neo reveal">
-          <!-- Skill: HTML -->
-          <div class="neo-glass-card skill-card-neo">
-            <div class="skill-info">
-              <div class="skill-name-group">
-                <span class="skill-icon" aria-hidden="true">🌐</span>
-                <h3 class="skill-title">HTML</h3>
-              </div>
-              <span class="skill-percent" aria-label="90 percent proficiency">90%</span>
-            </div>
-            <div class="skill-progress-container-neo">
-              <div class="skill-progress-bar-neo" data-percent="90"></div>
-            </div>
-          </div>
-
-          <!-- Skill: CSS -->
-          <div class="neo-glass-card skill-card-neo">
-            <div class="skill-info">
-              <div class="skill-name-group">
-                <span class="skill-icon" aria-hidden="true">🎨</span>
-                <h3 class="skill-title">CSS</h3>
-              </div>
-              <span class="skill-percent" aria-label="90 percent proficiency">90%</span>
-            </div>
-            <div class="skill-progress-container-neo">
-              <div class="skill-progress-bar-neo" data-percent="90"></div>
-            </div>
-          </div>
-
-          <!-- Skill: JavaScript -->
-          <div class="neo-glass-card skill-card-neo">
-            <div class="skill-info">
-              <div class="skill-name-group">
-                <span class="skill-icon" aria-hidden="true">⚡</span>
-                <h3 class="skill-title">JavaScript (Basic)</h3>
-              </div>
-              <span class="skill-percent" aria-label="75 percent proficiency">75%</span>
-            </div>
-            <div class="skill-progress-container-neo">
-              <div class="skill-progress-bar-neo" data-percent="75"></div>
-            </div>
-          </div>
-
-          <!-- Skill: Python -->
-          <div class="neo-glass-card skill-card-neo">
-            <div class="skill-info">
-              <div class="skill-name-group">
-                <span class="skill-icon" aria-hidden="true">🐍</span>
-                <h3 class="skill-title">Python</h3>
-              </div>
-              <span class="skill-percent" aria-label="80 percent proficiency">80%</span>
-            </div>
-            <div class="skill-progress-container-neo">
-              <div class="skill-progress-bar-neo" data-percent="80"></div>
-            </div>
-          </div>
-
-          <!-- Skill: SQL -->
-          <div class="neo-glass-card skill-card-neo">
-            <div class="skill-info">
-              <div class="skill-name-group">
-                <span class="skill-icon" aria-hidden="true">💾</span>
-                <h3 class="skill-title">SQL (Basic)</h3>
-              </div>
-              <span class="skill-percent" aria-label="70 percent proficiency">70%</span>
-            </div>
-            <div class="skill-progress-container-neo">
-              <div class="skill-progress-bar-neo" data-percent="70"></div>
-            </div>
-          </div>
-        </div>
-
-        <div class="neo-glass-inset skills-note-neo reveal">
-          <span class="note-icon" aria-hidden="true">📘</span>
-          <p class="note-text" style="margin-left: 15px;">
-            <strong>Ongoing Work:</strong> I am actively building complex project codebases, integrating data modeling routines, and experimenting with serverless infrastructure.
+        <div class="hero-bottom">
+          <p class="hero-lede">
+            Hi, I'm <strong>Anandu EP</strong>. I'm a student developer who ships real products:
+            web apps, native Android apps, browser games and AI-powered tools, from
+            <a href="#work">InfinityKit</a> to the official ASTRA fest site.
           </p>
+          <div class="hero-cta">
+            <a href="#work" class="btn btn-primary magnetic">
+              <span>See my work</span><i data-lucide="arrow-down-right"></i>
+            </a>
+            <a href="#contact" class="btn btn-ghost magnetic"><span>Let's talk</span></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee-track">
+          <span>Kotlin</span><b>✦</b><span>Jetpack Compose</span><b>✦</b><span>TypeScript</span><b>✦</b><span>React</span><b>✦</b><span>Next.js</span><b>✦</b><span>Flutter</span><b>✦</b><span>Python</span><b>✦</b><span>FastAPI</span><b>✦</b><span>Firebase</span><b>✦</b><span>SQL</span><b>✦</b><span>Gemini API</span><b>✦</b><span>Canvas 2D</span><b>✦</b>
+          <span>Kotlin</span><b>✦</b><span>Jetpack Compose</span><b>✦</b><span>TypeScript</span><b>✦</b><span>React</span><b>✦</b><span>Next.js</span><b>✦</b><span>Flutter</span><b>✦</b><span>Python</span><b>✦</b><span>FastAPI</span><b>✦</b><span>Firebase</span><b>✦</b><span>SQL</span><b>✦</b><span>Gemini API</span><b>✦</b><span>Canvas 2D</span><b>✦</b>
         </div>
       </div>
     </section>
 
-    <!-- ==========================================
-         PROJECTS SECTION
-         ========================================== -->
-    <section id="projects">
+    <!-- ========== STATS ========== -->
+    <section class="stats container">
+      <div class="stat reveal"><span class="stat-num" data-count="25">0</span><span class="stat-plus">+</span><p>Public repos on GitHub</p></div>
+      <div class="stat reveal"><span class="stat-num" data-count="4">0</span><p>Platforms: Web, Android, Flutter, Windows</p></div>
+      <div class="stat reveal"><span class="stat-num" data-count="100">0</span><span class="stat-plus">+</span><p>Tools inside InfinityKit</p></div>
+      <div class="stat reveal"><span class="stat-num" data-count="5">0</span><p>Certifications earned</p></div>
+    </section>
+
+    <!-- ========== SELECTED WORK ========== -->
+    <section class="work" id="work">
       <div class="container">
-        <div class="section-header reveal">
-          <span class="section-num">03. WORK</span>
-          <h2 class="section-title">Featured Showcase</h2>
+        <div class="section-head">
+          <span class="section-index">01</span>
+          <h2 class="section-title reveal-text">Selected work</h2>
+          <p class="section-sub reveal">Latest builds first. Hover a card, click to open.</p>
         </div>
 
-        <div class="neo-glass-card project-card-neo reveal">
-          <div class="project-details">
-            <h3 class="project-title" style="font-size: 2.1rem; font-weight:800; background: linear-gradient(135deg, var(--text-primary) 0%, var(--accent-blue) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">InfinityKit</h3>
-            <p class="project-description">
-              An all-in-one suite offering 100+ free web utility applications. Features include image processing tools, code formatters, and visual aids. Computation executes entirely locally inside the user's browser, guaranteeing total file privacy.
-            </p>
-            
-            <div class="project-tags-neo">
-              <span class="tag-neo accent">Next.js</span>
-              <span class="tag-neo accent">Node.js</span>
-              <span class="tag-neo">HTML</span>
-              <span class="tag-neo">CSS</span>
-              <span class="tag-neo">JavaScript</span>
-            </div>
+        <div class="work-grid">
 
-            <div class="project-actions">
-              <a href="https://www.infinitykit.online" target="_blank" rel="noopener noreferrer" class="btn-neo btn-neo-primary">
-                <span>Launch App</span>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
-              </a>
-              <a href="https://github.com/ananduep93/Infinity_Kit" target="_blank" rel="noopener noreferrer" class="btn-neo btn-neo-secondary" aria-label="View InfinityKit Repository">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
-                <span>Code Repository</span>
-              </a>
+          <!-- ASTRA 2027 -->
+          <article class="work-card wide reveal" data-cursor="Visit">
+            <a href="https://astrafest-2027.vercel.app" target="_blank" rel="noopener noreferrer" class="work-link" aria-label="Open ASTRA 2027 site"></a>
+            <div class="work-media" style="--tint:#0e2a17">
+              <img src="assets/work/astra2027.webp" alt="ASTRA 2027 website landing screen" loading="lazy">
             </div>
-          </div>
+            <div class="work-body">
+              <div class="work-meta"><span class="badge new">New · Nov 2026</span><span>Fest website</span></div>
+              <h3>ASTRA 2027</h3>
+              <p>Official site for ASTRA 2027, the inter-college arts and tech fest of Don Bosco College, Mampetta. A particle-text intro leads into a swipeable "mission" roster of 19 events across arts, tech, gaming and business, each with prizes, venue and one-tap registration.</p>
+              <ul class="tags"><li>JavaScript</li><li>PostgreSQL</li><li>Python</li><li>Vercel</li></ul>
+              <div class="work-links">
+                <a href="https://astrafest-2027.vercel.app" target="_blank" rel="noopener noreferrer">Live <i data-lucide="arrow-up-right"></i></a>
+                <a href="https://github.com/ananduep93/ASTRA" target="_blank" rel="noopener noreferrer">Code <i data-lucide="github"></i></a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Treasure Rush -->
+          <article class="work-card reveal" data-cursor="Play">
+            <a href="https://treasure-rush-one.vercel.app" target="_blank" rel="noopener noreferrer" class="work-link" aria-label="Play Treasure Rush"></a>
+            <div class="work-media" style="--tint:#3b2a6b">
+              <img src="assets/work/treasure.webp" alt="Treasure Rush title screen" loading="lazy">
+            </div>
+            <div class="work-body">
+              <div class="work-meta"><span class="badge new">New · Dec 2026</span><span>Game</span></div>
+              <h3>Treasure Rush</h3>
+              <p>An original 2.5D side-scrolling action platformer: eight lands, hidden relics and secret areas. Pure vanilla JS on Canvas 2D, with PC and touch controls.</p>
+              <ul class="tags"><li>JavaScript</li><li>Canvas 2D</li><li>ES Modules</li></ul>
+              <div class="work-links">
+                <a href="https://treasure-rush-one.vercel.app" target="_blank" rel="noopener noreferrer">Play <i data-lucide="gamepad-2"></i></a>
+                <a href="https://github.com/ananduep93/treasure-rush" target="_blank" rel="noopener noreferrer">Code <i data-lucide="github"></i></a>
+              </div>
+            </div>
+          </article>
+
+          <!-- PhoneWheel -->
+          <article class="work-card reveal" data-cursor="Open">
+            <a href="https://github.com/ananduep93/PhoneWheel" target="_blank" rel="noopener noreferrer" class="work-link" aria-label="Open PhoneWheel repository"></a>
+            <div class="work-media art art-phonewheel" aria-hidden="true">
+              <div class="art-phone">
+                <div class="art-wheel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="2.5"/><path d="M2.5 10.5h7M14.5 10.5h7M12 14.5V22"/></svg></div>
+                <div class="art-pedals"><span>BRAKE</span><span>GAS</span></div>
+              </div>
+              <div class="art-wifi"><i data-lucide="wifi"></i></div>
+              <div class="art-pc"><i data-lucide="monitor"></i><small>Xbox 360 pad</small></div>
+            </div>
+            <div class="work-body">
+              <div class="work-meta"><span class="badge new">New · Dec 2026</span><span>Android + Windows</span></div>
+              <h3>PhoneWheel</h3>
+              <p>Turns an Android phone into an Xbox controller for Forza Horizon, EA FC and more. Tilt steering, on-screen wheel or full gamepad, sent over Wi-Fi to a Windows helper that emulates a real pad.</p>
+              <ul class="tags"><li>Kotlin</li><li>C#</li><li>Networking</li></ul>
+              <div class="work-links">
+                <a href="https://github.com/ananduep93/PhoneWheel/releases/latest" target="_blank" rel="noopener noreferrer">Download <i data-lucide="download"></i></a>
+                <a href="https://github.com/ananduep93/PhoneWheel" target="_blank" rel="noopener noreferrer">Code <i data-lucide="github"></i></a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Chat App -->
+          <article class="work-card reveal" data-cursor="Open">
+            <a href="https://github.com/ananduep93/Chat-App" target="_blank" rel="noopener noreferrer" class="work-link" aria-label="Open Chat App repository"></a>
+            <div class="work-media art art-chat" aria-hidden="true">
+              <div class="bubble in">Hey! Did the build pass? </div>
+              <div class="bubble out">Yep, shipping now 🚀 <small>✓✓</small></div>
+              <div class="bubble in typing"><i></i><i></i><i></i></div>
+            </div>
+            <div class="work-body">
+              <div class="work-meta"><span class="badge new">New · Dec 2026</span><span>Android</span></div>
+              <h3>Chat App</h3>
+              <p>A WhatsApp-style messenger: Google sign-in, contact discovery, 1-to-1 and group chats, read receipts, typing and last-seen, backed by Firebase with push notifications.</p>
+              <ul class="tags"><li>Kotlin</li><li>Jetpack Compose</li><li>Firebase</li><li>Node.js</li></ul>
+              <div class="work-links">
+                <a href="https://github.com/ananduep93/Chat-App" target="_blank" rel="noopener noreferrer">Code <i data-lucide="github"></i></a>
+              </div>
+            </div>
+          </article>
+
+          <!-- AURA -->
+          <article class="work-card reveal" data-cursor="Open">
+            <a href="https://github.com/ananduep93/IBM-Project-" target="_blank" rel="noopener noreferrer" class="work-link" aria-label="Open AURA Document Analyzer repository"></a>
+            <div class="work-media art art-aura" aria-hidden="true">
+              <div class="doc"><i></i><i></i><i></i><i class="short"></i></div>
+              <div class="aura-spark"><i data-lucide="sparkles"></i></div>
+              <div class="chips"><span>Summary</span><span>Entities</span><span>Chat</span></div>
+            </div>
+            <div class="work-body">
+              <div class="work-meta"><span class="badge">IBM project · Jul 2026</span><span>AI</span></div>
+              <h3>AURA Document Analyzer</h3>
+              <p>An AI document dashboard: upload PDFs (even scanned ones), get summaries, extract names, dates and financials, rewrite sections in different tones and chat with the file.</p>
+              <ul class="tags"><li>FastAPI</li><li>React</li><li>Gemini API</li><li>Docker</li></ul>
+              <div class="work-links">
+                <a href="https://github.com/ananduep93/IBM-Project-" target="_blank" rel="noopener noreferrer">Code <i data-lucide="github"></i></a>
+              </div>
+            </div>
+          </article>
+
+          <!-- InfinityKit -->
+          <article class="work-card wide reveal" data-cursor="Launch">
+            <a href="https://www.infinitykit.online" target="_blank" rel="noopener noreferrer" class="work-link" aria-label="Launch InfinityKit"></a>
+            <div class="work-media" style="--tint:#0d1b2a">
+              <img src="assets/work/infinitykit.webp" alt="InfinityKit home workspace with AI, image, PDF, audio and student tool folders" loading="lazy" style="object-position: left top">
+            </div>
+            <div class="work-body">
+              <div class="work-meta"><span class="badge">Flagship</span><span>Web + Flutter</span></div>
+              <h3>InfinityKit</h3>
+              <p>An all-in-one suite of 100+ free utilities: image tools, code formatters, converters and more. Everything runs locally in the browser, so files never leave your device. Also built as a cross-platform Flutter app.</p>
+              <ul class="tags"><li>Next.js</li><li>TypeScript</li><li>Flutter</li><li>Supabase / Postgres</li></ul>
+              <div class="work-links">
+                <a href="https://www.infinitykit.online" target="_blank" rel="noopener noreferrer">Launch <i data-lucide="arrow-up-right"></i></a>
+                <a href="https://github.com/ananduep93/INFINITYKIT-WEBSITE" target="_blank" rel="noopener noreferrer">Code <i data-lucide="github"></i></a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Student ID -->
+          <article class="work-card wide reveal" data-cursor="Visit">
+            <a href="https://student-id-dbc.vercel.app" target="_blank" rel="noopener noreferrer" class="work-link" aria-label="Open DBC Student ID"></a>
+            <div class="work-media" style="--tint:#f6f7fb">
+              <img src="assets/work/studentid.webp" alt="DBC Mampetta digital ID card landing page" loading="lazy">
+            </div>
+            <div class="work-body">
+              <div class="work-meta"><span class="badge">Jul 2026</span><span>Web app</span></div>
+              <h3>DBC Student ID</h3>
+              <p>Students at DBC Mampetta build a digital ID profile with their skills and socials, then get a glassmorphic card, a QR code and a downloadable vCard.</p>
+              <ul class="tags"><li>JavaScript</li><li>QR codes</li><li>vCard</li></ul>
+              <div class="work-links">
+                <a href="https://student-id-dbc.vercel.app" target="_blank" rel="noopener noreferrer">Live <i data-lucide="arrow-up-right"></i></a>
+                <a href="https://github.com/ananduep93/Student-ID-DBC" target="_blank" rel="noopener noreferrer">Code <i data-lucide="github"></i></a>
+              </div>
+            </div>
+          </article>
+
         </div>
       </div>
     </section>
 
-    <!-- ==========================================
-         EDUCATION SECTION
-         ========================================== -->
-    <section id="education">
+    <!-- ========== MORE BUILDS ========== -->
+    <section class="archive" id="archive">
       <div class="container">
-        <div class="section-header reveal">
-          <span class="section-num">04. TIMELINE</span>
-          <h2 class="section-title">Academic Journey</h2>
+        <div class="section-head">
+          <span class="section-index">02</span>
+          <h2 class="section-title reveal-text">More builds</h2>
         </div>
 
-        <div class="timeline-neo reveal">
-          <div class="timeline-item-neo">
-            <div class="timeline-dot-neo" aria-hidden="true"></div>
-            <div class="neo-glass-card timeline-card-neo">
-              <span class="timeline-year-neo">2026 - 2029 (Expected)</span>
-              <h3 class="timeline-degree-neo">Bachelor of Computer Applications (BCA)</h3>
-              <p class="timeline-college-neo">Don Bosco College, Mampetta</p>
-              <p class="timeline-desc">
-                Currently in the Second Year, specializing in AI & Data Science. Studies encompass programming architecture, data structures, AI modeling techniques, and statistical evaluation.
-              </p>
+        <div class="filters reveal" role="tablist" aria-label="Filter projects">
+          <button class="filter active" data-filter="all" role="tab" aria-selected="true">All</button>
+          <button class="filter" data-filter="web" role="tab" aria-selected="false">Web</button>
+          <button class="filter" data-filter="android" role="tab" aria-selected="false">Android</button>
+          <button class="filter" data-filter="flutter" role="tab" aria-selected="false">Flutter</button>
+          <button class="filter" data-filter="game" role="tab" aria-selected="false">Games</button>
+          <button class="filter" data-filter="data" role="tab" aria-selected="false">Data</button>
+        </div>
+
+        <ul class="archive-list">
+          <li class="row" data-cat="android"><a href="https://github.com/ananduep93/remindme" target="_blank" rel="noopener noreferrer"><span class="yr">2026</span><span class="nm">RemindMe</span><span class="ds">Reminder app for Android</span><span class="st">Kotlin</span><i data-lucide="arrow-up-right"></i></a></li>
+          <li class="row" data-cat="data"><a href="https://github.com/ananduep93/SQL-case-studies" target="_blank" rel="noopener noreferrer"><span class="yr">2026</span><span class="nm">SQL Case Studies</span><span class="ds">Business questions answered in pure SQL</span><span class="st">SQL</span><i data-lucide="arrow-up-right"></i></a></li>
+          <li class="row" data-cat="data"><a href="https://github.com/ananduep93/ecommerce_analysis" target="_blank" rel="noopener noreferrer"><span class="yr">2026</span><span class="nm">E-commerce Analysis</span><span class="ds">Exploratory analysis of e-commerce data</span><span class="st">Data</span><i data-lucide="arrow-up-right"></i></a></li>
+          <li class="row" data-cat="android"><a href="https://github.com/ananduep93/notes-app" target="_blank" rel="noopener noreferrer"><span class="yr">2026</span><span class="nm">Notes App</span><span class="ds">Note-taking app for Android</span><span class="st">Kotlin</span><i data-lucide="arrow-up-right"></i></a></li>
+          <li class="row" data-cat="game"><a href="https://github.com/ananduep93/Fruit-Fling" target="_blank" rel="noopener noreferrer"><span class="yr">2026</span><span class="nm">Fruit Fling</span><span class="ds">Casual browser game</span><span class="st">JavaScript</span><i data-lucide="arrow-up-right"></i></a></li>
+          <li class="row" data-cat="web"><a href="https://github.com/ananduep93/Pinnacle-inn-website" target="_blank" rel="noopener noreferrer"><span class="yr">2026</span><span class="nm">Pinnacle Inn</span><span class="ds">Hotel website</span><span class="st">TypeScript</span><i data-lucide="arrow-up-right"></i></a></li>
+          <li class="row" data-cat="game"><a href="https://github.com/ananduep93/HOLD-IT---MINI-GAME" target="_blank" rel="noopener noreferrer"><span class="yr">2026</span><span class="nm">Hold It</span><span class="ds">Mini reflex game</span><span class="st">Game</span><i data-lucide="arrow-up-right"></i></a></li>
+          <li class="row" data-cat="web"><a href="https://github.com/ananduep93/CC-TIME-PALACE" target="_blank" rel="noopener noreferrer"><span class="yr">2026</span><span class="nm">CC Time Palace</span><span class="ds">Business website</span><span class="st">HTML / CSS / JS</span><i data-lucide="arrow-up-right"></i></a></li>
+          <li class="row" data-cat="web"><a href="https://github.com/ananduep93/BERRY-BILLS" target="_blank" rel="noopener noreferrer"><span class="yr">2026</span><span class="nm">Berry Bills</span><span class="ds">Billing web app</span><span class="st">HTML / CSS</span><i data-lucide="arrow-up-right"></i></a></li>
+          <li class="row" data-cat="web"><a href="https://github.com/ananduep93/TABLETOP-RESORT" target="_blank" rel="noopener noreferrer"><span class="yr">2026</span><span class="nm">Tabletop Resort</span><span class="ds">Resort website</span><span class="st">HTML / CSS / JS</span><i data-lucide="arrow-up-right"></i></a></li>
+          <li class="row" data-cat="flutter"><a href="https://github.com/ananduep93/WAGEFLOW-APP" target="_blank" rel="noopener noreferrer"><span class="yr">2026</span><span class="nm">WageFlow</span><span class="ds">Offline-first labour attendance and wage tracker with PDF reports</span><span class="st">Flutter · Riverpod · Hive</span><i data-lucide="arrow-up-right"></i></a></li>
+          <li class="row" data-cat="flutter"><a href="https://github.com/ananduep93/INFINITYKIT-APP" target="_blank" rel="noopener noreferrer"><span class="yr">2026</span><span class="nm">InfinityKit App</span><span class="ds">Cross-platform Flutter version of InfinityKit</span><span class="st">Flutter · Dart</span><i data-lucide="arrow-up-right"></i></a></li>
+          <li class="row" data-cat="web"><a href="https://ananduep93.github.io/INTERNSHIP/" target="_blank" rel="noopener noreferrer"><span class="yr">2026</span><span class="nm">Internship Projects</span><span class="ds">Work from my web development internship</span><span class="st">HTML / CSS</span><i data-lucide="arrow-up-right"></i></a></li>
+          <li class="row" data-cat="web"><a href="https://ananduep93.github.io/WE-FOUR-GROUP/" target="_blank" rel="noopener noreferrer"><span class="yr">2026</span><span class="nm">We Four Group</span><span class="ds">Company website</span><span class="st">JavaScript</span><i data-lucide="arrow-up-right"></i></a></li>
+        </ul>
+
+        <a href="https://github.com/ananduep93?tab=repositories" target="_blank" rel="noopener noreferrer" class="btn btn-ghost archive-more magnetic">
+          <i data-lucide="github"></i><span>All repositories on GitHub</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ========== ABOUT ========== -->
+    <section class="about" id="about">
+      <div class="container about-grid">
+        <div class="section-head">
+          <span class="section-index">03</span>
+          <h2 class="section-title reveal-text">About</h2>
+        </div>
+        <div class="about-copy">
+          <p class="about-big reveal-words">
+            I'm a BCA student specializing in AI &amp; Data Science at Don Bosco College, Mampetta.
+            I like taking an idea all the way to something people can actually download, play or use.
+          </p>
+          <p class="reveal">
+            My work ranges from privacy-first web tools that run entirely in the browser, to native
+            Android apps in Kotlin and Jetpack Compose, to games written from scratch on Canvas, to AI
+            dashboards built on the Gemini API. I care about fast, clean interfaces and keeping user
+            data private.
+          </p>
+          <p class="reveal">
+            I'm looking for internships and projects in software engineering, Android, and AI integration.
+          </p>
+
+          <div class="timeline reveal">
+            <div class="tl-item">
+              <span class="tl-year">2026 – 2029 (expected)</span>
+              <h3>Bachelor of Computer Applications (BCA)</h3>
+              <p>Don Bosco College, Mampetta · AI &amp; Data Science specialization. Programming, data structures, AI modeling and statistics.</p>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ==========================================
-         CERTIFICATIONS SECTION
-         ========================================== -->
-    <section id="certifications">
+    <!-- ========== STACK ========== -->
+    <section class="stack" id="stack">
       <div class="container">
-        <div class="section-header reveal">
-          <span class="section-num">05. CREDENTIALS</span>
-          <h2 class="section-title">Certifications</h2>
+        <div class="section-head">
+          <span class="section-index">04</span>
+          <h2 class="section-title reveal-text">Stack</h2>
         </div>
-
-        <div class="cert-grid-neo reveal">
-          <!-- Cert 1: Claude Code 101 -->
-          <div class="neo-glass-card cert-card-neo">
-            <div class="cert-top-neo">
-              <div class="cert-icon-neo" aria-hidden="true">💻</div>
-              <h3 class="cert-name-neo">Claude Code 101</h3>
-              <p class="cert-org">Anthropic</p>
-              <span class="cert-date">Issued: 2026</span>
-            </div>
-            <button class="btn-neo btn-neo-secondary btn-verify" aria-label="View Claude Code 101 Certificate" onclick="openCertModal('cert_claude_code.png', 'Claude Code 101', 'Anthropic')">View Certificate</button>
+        <div class="stack-grid">
+          <div class="stack-card reveal">
+            <i data-lucide="globe"></i>
+            <h3>Web</h3>
+            <ul><li>HTML &amp; CSS</li><li>JavaScript</li><li>TypeScript</li><li>React</li><li>Next.js</li><li>Node.js</li></ul>
           </div>
-
-          <!-- Cert 2: AI Fluency for Students -->
-          <div class="neo-glass-card cert-card-neo">
-            <div class="cert-top-neo">
-              <div class="cert-icon-neo" aria-hidden="true">🎓</div>
-              <h3 class="cert-name-neo">AI Fluency for Students</h3>
-              <p class="cert-org">Anthropic</p>
-              <span class="cert-date">Issued: 2026</span>
-            </div>
-            <button class="btn-neo btn-neo-secondary btn-verify" aria-label="View AI Fluency for Students Certificate" onclick="openCertModal('cert_ai_fluency.png', 'AI Fluency for Students', 'Anthropic')">View Certificate</button>
+          <div class="stack-card reveal">
+            <i data-lucide="smartphone"></i>
+            <h3>Mobile</h3>
+            <ul><li>Kotlin</li><li>Jetpack Compose</li><li>Flutter &amp; Dart</li><li>Riverpod</li><li>Hive</li></ul>
           </div>
-
-          <!-- Cert 3: NxtWave Build Gen AI Model -->
-          <div class="neo-glass-card cert-card-neo">
-            <div class="cert-top-neo">
-              <div class="cert-icon-neo" aria-hidden="true">🛠️</div>
-              <h3 class="cert-name-neo">Build Your Own Gen AI Model</h3>
-              <p class="cert-org">NxtWave</p>
-              <span class="cert-date">Issued: Nov 02, 2025</span>
-            </div>
-            <button class="btn-neo btn-neo-secondary btn-verify" aria-label="View NxtWave Gen AI Certificate" onclick="openCertModal('cert_nxtwave.png', 'Build Your Own Gen AI Model', 'NxtWave')">View Certificate</button>
+          <div class="stack-card reveal">
+            <i data-lucide="brain-circuit"></i>
+            <h3>AI &amp; Data</h3>
+            <ul><li>Python</li><li>FastAPI</li><li>Gemini API</li><li>SQL</li><li>Data analysis</li></ul>
           </div>
-
-          <!-- Cert 4: be10x AI Tools Workshop -->
-          <div class="neo-glass-card cert-card-neo">
-            <div class="cert-top-neo">
-              <div class="cert-icon-neo" aria-hidden="true">🔧</div>
-              <h3 class="cert-name-neo">AI Tools & ChatGPT Workshop</h3>
-              <p class="cert-org">be10x</p>
-              <span class="cert-date">Issued: May 17, 2026</span>
-            </div>
-            <button class="btn-neo btn-neo-secondary btn-verify" aria-label="View be10x AI Tools Certificate" onclick="openCertModal('cert_be10x.png', 'AI Tools & ChatGPT Workshop', 'be10x')">View Certificate</button>
-          </div>
-
-          <!-- Cert 5: Vibe Coding St. Joseph's -->
-          <div class="neo-glass-card cert-card-neo">
-            <div class="cert-top-neo">
-              <div class="cert-icon-neo" aria-hidden="true">🏆</div>
-              <h3 class="cert-name-neo">Vibe Coding - ENVI 8 Tech Fest</h3>
-              <p class="cert-org">St. Joseph's College, Devagiri</p>
-              <span class="cert-date">Issued: 2026</span>
-            </div>
-            <button class="btn-neo btn-neo-secondary btn-verify" aria-label="View Vibe Coding Certificate" onclick="openCertModal('cert_vibe_coding.png', 'Vibe Coding - ENVI 8 Tech Fest', 'St. Joseph\'s College, Devagiri')">View Certificate</button>
+          <div class="stack-card reveal">
+            <i data-lucide="server"></i>
+            <h3>Backend &amp; Tools</h3>
+            <ul><li>Firebase</li><li>PostgreSQL / Supabase</li><li>Vercel</li><li>Docker</li><li>Git &amp; GitHub</li><li>C# (Windows)</li></ul>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ==========================================
-         CONTACT SECTION
-         ========================================== -->
-    <section id="contact">
+    <!-- ========== CERTIFICATIONS ========== -->
+    <section class="certs" id="certifications">
       <div class="container">
-        <div class="section-header reveal">
-          <span class="section-num">06. INQUIRIES</span>
-          <h2 class="section-title">Get In Touch</h2>
+        <div class="section-head">
+          <span class="section-index">05</span>
+          <h2 class="section-title reveal-text">Certifications</h2>
         </div>
-
-        <div class="contact-layout-neo reveal">
-          <div class="contact-info">
-            <h3 class="contact-title" style="font-size:1.8rem; font-weight:800; margin-bottom: 20px;">Let's Connect</h3>
-            <p class="contact-desc" style="margin-bottom: 30px;">
-              I am open to discussions regarding projects, developer internships, open source contributions, or opportunities in AI and Web Technologies. Feel free to contact me using the form or reach out directly.
-            </p>
-            
-            <div class="contact-details-neo">
-              <div class="contact-item-neo">
-                <div class="contact-icon-box-neo" aria-hidden="true">✉</div>
-                <div>
-                  <span class="contact-label" style="font-size:0.75rem; font-weight:700; text-transform:uppercase; color:var(--text-secondary); display:block;">Email</span>
-                  <span class="contact-val" style="font-weight:700;"><a href="mailto:ananduep93@gmail.com">ananduep93@gmail.com</a></span>
-                </div>
-              </div>
-
-              <div class="contact-item-neo">
-                <div class="contact-icon-box-neo" aria-hidden="true">📞</div>
-                <div>
-                  <span class="contact-label" style="font-size:0.75rem; font-weight:700; text-transform:uppercase; color:var(--text-secondary); display:block;">Phone</span>
-                  <span class="contact-val" style="font-weight:700;"><a href="tel:8075480258">8075480258</a></span>
-                </div>
-              </div>
-
-              <div class="contact-item-neo">
-                <div class="contact-icon-box-neo" aria-hidden="true">📍</div>
-                <div>
-                  <span class="contact-label" style="font-size:0.75rem; font-weight:700; text-transform:uppercase; color:var(--text-secondary); display:block;">Location</span>
-                  <span class="contact-val" style="font-weight:700; color:var(--text-primary);">Maranchatty, Mukkam, Kozhikode, Kerala</span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="neo-glass-card form-card-neo">
-            <h3 class="form-title" style="margin-bottom: 24px;">Send a Message</h3>
-            <form id="portfolio-contact-form" novalidate>
-              <div class="form-group">
-                <label for="contact-name" class="form-label">Full Name</label>
-                <input type="text" id="contact-name" name="name" class="form-input-neo" placeholder="Your Name" required>
-              </div>
-              <div class="form-group">
-                <label for="contact-email" class="form-label">Email Address</label>
-                <input type="email" id="contact-email" name="email" class="form-input-neo" placeholder="yourname@gmail.com" required>
-              </div>
-              <div class="form-group">
-                <label for="contact-subject" class="form-label">Subject</label>
-                <input type="text" id="contact-subject" name="subject" class="form-input-neo" placeholder="Project Inquiries" required>
-              </div>
-              <div class="form-group">
-                <label for="contact-message" class="form-label">Message</label>
-                <textarea id="contact-message" name="message" class="form-input-neo" placeholder="Detail your request..." required></textarea>
-              </div>
-              <button type="submit" class="btn-neo btn-neo-primary" style="width: 100%; justify-content: center;">
-                <span>Send Message</span>
-              </button>
-            </form>
-          </div>
+        <div class="cert-grid">
+          <button class="cert reveal" data-img="cert_claude_code.png" data-title="Claude Code 101" data-org="Anthropic">
+            <span class="cert-org">Anthropic</span><span class="cert-name">Claude Code 101</span><span class="cert-date">2026</span><i data-lucide="maximize-2"></i>
+          </button>
+          <button class="cert reveal" data-img="cert_ai_fluency.png" data-title="AI Fluency for Students" data-org="Anthropic">
+            <span class="cert-org">Anthropic</span><span class="cert-name">AI Fluency for Students</span><span class="cert-date">2026</span><i data-lucide="maximize-2"></i>
+          </button>
+          <button class="cert reveal" data-img="cert_be10x.png" data-title="AI Tools &amp; ChatGPT Workshop" data-org="be10x">
+            <span class="cert-org">be10x</span><span class="cert-name">AI Tools &amp; ChatGPT Workshop</span><span class="cert-date">May 17, 2026</span><i data-lucide="maximize-2"></i>
+          </button>
+          <button class="cert reveal" data-img="cert_vibe_coding.png" data-title="Vibe Coding, ENVI 8 Tech Fest" data-org="St. Joseph's College, Devagiri">
+            <span class="cert-org">St. Joseph's College, Devagiri</span><span class="cert-name">Vibe Coding, ENVI 8 Tech Fest</span><span class="cert-date">2026</span><i data-lucide="maximize-2"></i>
+          </button>
+          <button class="cert reveal" data-img="cert_nxtwave.png" data-title="Build Your Own Gen AI Model" data-org="NxtWave">
+            <span class="cert-org">NxtWave</span><span class="cert-name">Build Your Own Gen AI Model</span><span class="cert-date">Nov 02, 2025</span><i data-lucide="maximize-2"></i>
+          </button>
         </div>
       </div>
     </section>
 
+    <!-- ========== CONTACT ========== -->
+    <section class="contact" id="contact">
+      <div class="container">
+        <p class="eyebrow reveal"><span class="dot"></span> Available for internships &amp; freelance</p>
+        <h2 class="contact-title reveal-text">Let's build<br><em>something.</em></h2>
+
+        <div class="contact-grid">
+          <div class="contact-links reveal">
+            <a href="mailto:ananduep93@gmail.com" class="contact-row"><i data-lucide="mail"></i><span>ananduep93@gmail.com</span><i data-lucide="arrow-up-right" class="end"></i></a>
+            <a href="tel:+918075480258" class="contact-row"><i data-lucide="phone"></i><span>+91 80754 80258</span><i data-lucide="arrow-up-right" class="end"></i></a>
+            <a href="https://www.linkedin.com/in/anandu-ep" target="_blank" rel="noopener noreferrer" class="contact-row"><i data-lucide="linkedin"></i><span>LinkedIn</span><i data-lucide="arrow-up-right" class="end"></i></a>
+            <a href="https://github.com/ananduep93" target="_blank" rel="noopener noreferrer" class="contact-row"><i data-lucide="github"></i><span>GitHub</span><i data-lucide="arrow-up-right" class="end"></i></a>
+            <div class="contact-row static"><i data-lucide="map-pin"></i><span>Mukkam, Kozhikode, Kerala</span></div>
+          </div>
+
+          <form class="contact-form reveal" id="contact-form" novalidate>
+            <div class="field"><input type="text" id="cf-name" name="name" placeholder=" " required><label for="cf-name">Your name</label></div>
+            <div class="field"><input type="email" id="cf-email" name="email" placeholder=" " required><label for="cf-email">Your email</label></div>
+            <div class="field"><textarea id="cf-message" name="message" rows="4" placeholder=" " required></textarea><label for="cf-message">What are we building?</label></div>
+            <p class="form-note" id="form-note" role="status"></p>
+            <button type="submit" class="btn btn-primary magnetic"><span>Send message</span><i data-lucide="send"></i></button>
+          </form>
+        </div>
+      </div>
+    </section>
   </main>
 
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>© <span id="year"></span> Anandu EP</span>
+      <span class="footer-mid">Built by hand with GSAP, Lenis &amp; Lucide</span>
+      <a href="#top" class="back-top">Back to top <i data-lucide="arrow-up"></i></a>
+    </div>
+  </footer>
 
-
-  <!-- Floating Elements -->
-  <button id="back-to-top" aria-label="Scroll back to top">↑</button>
-
-  <!-- Certificate Verification Lightbox Modal -->
-  <div id="cert-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="cert-modal-title">
-    <div class="modal-overlay" id="cert-modal-overlay"></div>
-    <div class="modal-content" style="padding: 28px; max-width: 550px; width: 92%; position: relative; z-index: 10; text-align: center;">
-      <button class="btn-neo" id="cert-modal-close" style="position: absolute; top: 15px; right: 15px; padding: 6px 12px; font-size: 1.2rem; min-height: 34px;" aria-label="Close modal">&times;</button>
-      <h3 id="cert-modal-title" style="font-size: 1.35rem; margin-bottom: 6px; color: var(--text-primary);">Certificate Verification</h3>
-      <p id="cert-modal-issue" style="font-size: 0.9rem; color: var(--accent-cyan); margin-bottom: 20px; font-weight: 600;">Issued Credential</p>
-      <div style="background: rgba(0,0,0,0.3); border-radius: 16px; padding: 15px; border: var(--glass-border);">
-        <img id="cert-modal-img" src="" alt="Certificate Preview" style="max-width: 100%; max-height: 380px; object-fit: contain; border-radius: 10px; box-shadow: 0 8px 24px rgba(0,0,0,0.5);" />
-      </div>
+  <!-- Certificate modal -->
+  <div class="modal" id="cert-modal" role="dialog" aria-modal="true" aria-labelledby="cert-modal-title" hidden>
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-panel">
+      <button class="icon-btn modal-close" data-close aria-label="Close"><i data-lucide="x"></i></button>
+      <p class="cert-org" id="cert-modal-org"></p>
+      <h3 id="cert-modal-title"></h3>
+      <img id="cert-modal-img" src="" alt="">
     </div>
   </div>
 
-  <!-- Submission Feedback Modal -->
-  <div id="success-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title-text" aria-describedby="modal-desc-text">
-    <div class="modal-overlay" tabindex="-1"></div>
-    <div class="modal-content" style="padding:30px; max-width:450px; width:90%; text-align:center; position:relative; z-index:10;">
-      <div class="modal-icon" aria-hidden="true" style="margin-bottom:15px; font-size:2.8rem; color:var(--accent-blue);">✔</div>
-      <h3 id="modal-title-text" class="modal-title" style="margin-bottom:10px;">Connection Established</h3>
-      <p id="modal-desc-text" class="modal-msg" style="margin-bottom:20px; font-size:0.95rem; color:var(--text-secondary);">
-        Thank you! Your message has been encrypted and received. Anandu will reach out to you shortly.
-      </p>
-      <button class="btn-neo btn-neo-primary" id="modal-close-btn" style="width:100%; justify-content:center;">Close</button>
-    </div>
-  </div>
-
-  <!-- JavaScript Libraries & Application Code -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.2/anime.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+  <!-- Libraries -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
